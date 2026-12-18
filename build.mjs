@@ -9,7 +9,7 @@ const services=[
  ['Бизнес в ОАЭ','Поможем зарегистрировать компанию и оформить вид на жительство в Эмиратах.','oae','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20']
 ]
 const steps=[['Разбираем задачу','Обсуждаем контракт, регион и дату подачи заявки. На первый разговор обычно хватает 15 минут.'],['Считаем расходы','Отдельно указываем стоимость нашей работы и обязательные платежи. Взносы и пошлины вы перечисляете напрямую получателю.'],['Проверяем документы','Сверяем сведения о компании, квалификацию сотрудников и подтверждённый опыт с требованиями заказчика.'],['Сопровождаем подачу','Собираем комплект, отвечаем на замечания и отслеживаем решение. Передаём вам готовый документ или сведения о записи в реестре.']]
-const pages=['index.html','blackwood.html','vector.html']
+const pages=['classic.html','blackwood.html','vector.html']
 const phone='<a class="phone" href="tel:+74950673727">+7 (495) 067-37-27</a>'
 const logo='<a class="logo" href="#top"><img src="assets/logo.svg" alt=""><span>Кириченко<small>Консалтинг</small></span></a>'
 const menu=`<a href="#services">Услуги</a><a href="#about">О компании</a><a href="#work">Как работаем</a><a href="${base}blog/">Блог</a><a href="#contacts">Контакты</a>`
@@ -38,8 +38,9 @@ ${n===2?stats:''}
 <section id="about"><div class="wrap split"><img loading="lazy" src="assets/team.jpg" alt="Строители на объекте"><div><div class="eyebrow">О компании</div><h2>Одна команда на весь проект</h2><p>За вашу задачу отвечает один специалист. Если для контракта нужны и допуск, и лицензия, он подключит коллег и соберёт общий план работ.</p><p>Заранее согласуем сроки и стоимость. О ходе работы сообщаем письменно.</p><a href="${base}kompaniya/">О компании <i>↗</i></a></div></div></section>
 <section class="wrap split" id="work"><h2>Как работаем</h2><div>${steps.map(([t,p],i)=>`<details ${i?'':'open'}><summary>0${i+1}　${t}</summary><p>${p}</p></details>`).join('')}</div></section>
 </main><footer id="contacts"><div class="wrap"><h2>Обсудим вашу задачу?</h2><div class="actions">${phone}<a href="mailto:info@kirichenko-consulting.ru">info@kirichenko-consulting.ru</a><a href="https://t.me/agent_ed">Telegram ↗</a></div><div class="row">${logo}<a href="#top">Наверх ↑</a></div></div></footer>
-<aside aria-label="Выбор дизайна">Вариант ${pages.map((p,i)=>`<a href="${p}" ${n===i?'aria-current="page"':''}>${i+1}</a>`).join('')}</aside>
+<aside aria-label="Выбор дизайна"><a class="all" href="./">← Все варианты</a>${pages.map((p,i)=>`<a href="${p}" ${n===i?'aria-current="page"':''}>${i+1}</a>`).join('')}</aside>
 <dialog><button aria-label="Закрыть" id="close">×</button><h3>Обсудить задачу</h3><p>Расскажите, какой документ нужен и к какому сроку.</p>${phone}<a href="https://t.me/agent_ed">Написать в Telegram ↗</a><a href="mailto:info@kirichenko-consulting.ru">info@kirichenko-consulting.ru</a></dialog>
 <script src="ui.js"></script></body></html>`)
 })
+
 
