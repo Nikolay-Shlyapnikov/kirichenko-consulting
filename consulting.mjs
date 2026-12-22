@@ -65,3 +65,4 @@ writeFileSync(id+'.html',`<!doctype html>
 <aside><a href="./">← Все варианты</a>${Object.keys(layouts).map((key,i)=>`<a href="${key}.html" ${id===key?'aria-current="page"':''}>${'ABC'[i]}</a>`).join('')}</aside>
 <script src="consulting.js"></script></body></html>`)
 }
+export {tel, mail, brand, stats, groups, icon, prices, faq, about}
