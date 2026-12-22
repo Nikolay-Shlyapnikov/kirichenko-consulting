@@ -160,3 +160,8 @@ if(matchMedia('(max-width:820px)').matches){
     }
   })
 }
+const consult=get('.consult')
+if(consult)consult.onsubmit=e=>{
+  e.preventDefault()
+  ask(get('#topic').value,'Прошу проконсультировать по выбранному направлению.\nРегион: \nСрок: ')
+}

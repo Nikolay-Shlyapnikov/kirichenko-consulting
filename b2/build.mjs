@@ -1,3 +1,4 @@
+import {generate} from '../versions.mjs'
 import {writeFileSync} from 'node:fs'
 import {tel,mail,brand,stats,groups,icon,prices,faq,about} from '../consulting.mjs'
 import {categories,services} from './services.mjs'
@@ -29,12 +30,14 @@ function page(id,title,description,content,parents=[],post){
  if(trail.length)schema.push({'@type':'BreadcrumbList',itemListElement:trail.map((k,i)=>({'@type':'ListItem',position:i+1,name:names[k],item:base+url(k)}))})
  if(post)schema.push({'@type':'Article',headline:title,description,datePublished:published,dateModified:published,image:new URL('../assets/'+post.photo+'.webp',base).href,mainEntityOfPage:base+url(id)})
  meta[id]=[names[id],description,post?.text||'']
- writeFileSync(new URL(url(id),import.meta.url),`<!doctype html>
+ const html=`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Кириченко Консалтинг</title><meta name="description" content="${description}"><meta name="robots" content="noindex,follow">
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../consulting.css"><link rel="stylesheet" href="site.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script></head>
-<body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`)
+<body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`
+ writeFileSync(new URL(url(id),import.meta.url),html)
+ generate(id,html,{nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
 }
 const banner=(title,desc)=>`<div class="wrap heading"><h1>${title}</h1><p>${desc}</p></div>`
 const range=['builders','design','survey','mchs','fkr','nrs']
@@ -102,3 +105,4 @@ for(const a of articles){
  page(a.id,a.title,a.desc,`<div class="wrap reader"><article><div class="tag">${a.topic} · 22.12.2026 · ${minutes(a)} мин</div><h1>${a.title}</h1><img src="../assets/${a.photo}.webp" alt=""><details class="mobileToc"><summary>Содержание</summary>${toc}</details>${prose(a.text)}<h2 id="sources">Источники</h2><div class="list">${a.sources.map(([label,href])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><p class="note">Материал подготовлен 22 декабря 2026 года. Перед подачей проверьте действующую редакцию требований и условия вашей процедуры.</p><div class="call"><h3>${link(a.service)} →</h3>${button('Задать вопрос по статье',a.title)}</div></article><div class="toc"><strong>Содержание</strong>${toc}<a href="#sources">Источники</a>${link(a.service,'Услуга · '+names[a.service]+' →')}</div></div>`+feed(articles.filter(x=>x!==a).sort((x,y)=>Number(y.topic===a.topic)-Number(x.topic===a.topic)).slice(0,3)),['blog'],a)
 }
 writeFileSync(new URL('search.js',import.meta.url),'const pages='+JSON.stringify(meta)+';\nconst rates='+JSON.stringify(rates))
+

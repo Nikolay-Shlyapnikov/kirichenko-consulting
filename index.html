@@ -3,38 +3,49 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кириченко Консалтинг | Выбор дизайна</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="consulting.css">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="consulting.css"><link rel="stylesheet" href="versions.css">
 <style>
-body{background:#f4f5f6}
-main{padding:5vh 0}
-.brand{font-family:Plex,Arial,sans-serif;font-weight:600;letter-spacing:-.03em}
-.brand small{letter-spacing:3.5px}
-h1{font-size:clamp(32px,3vw,46px);margin:38px 0 28px}
-.featured{display:grid;grid-template-columns:42% 58%;background:white;border:1px solid var(--line);align-items:center}
-.featured>div{padding:clamp(22px,3vw,50px)}
-h2{font-size:clamp(27px,2.4vw,36px);margin:18px 0}
-.featured p{font-size:17px}
-.featured img{width:100%;display:block;border:1px solid #dfe4ea;box-shadow:0 6px 22px #08172a14}
-.preview{display:block;margin:4% 5% 4% 0}
-.btn{display:inline-flex;margin-top:24px}
-.shortcuts,.old{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
-.shortcuts{padding:22px 3vw;background:white;border:1px solid var(--line);border-top:none}
-.shortcuts a,.old a{color:var(--brown);text-decoration:underline;text-underline-offset:4px}
-h3{margin-top:42px}
-.old{padding:16px 0;border-top:1px solid var(--line)}
-.old span{color:var(--muted);width:170px}
-@media(max-width:900px){.featured{grid-template-columns:1fr}.preview{grid-row:1;margin:18px 18px 0}.shortcuts{padding:20px}.old span{width:100%}}
+body{background:#f4f5f6;font-family:Golos,Arial,sans-serif;color:#09243b}
+main{padding:36px 0 56px}
+.brand{font-family:inherit;font-weight:550;letter-spacing:-.03em;font-size:21px}
+.brand small{font-family:inherit;letter-spacing:3px;font-size:10px}
+h1{font-size:clamp(29px,3vw,42px);font-weight:500;margin:34px 0 28px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.option{background:white;border:1px solid #d6dfe5}
+.preview img{display:block;width:100%;height:auto;border-bottom:1px solid #d6dfe5}
+.preview:hover img{opacity:.94}
+.text{padding:25px 28px 28px}
+.text small{font-weight:500;color:#755423;text-transform:uppercase;letter-spacing:1.6px}
+h2{font-size:clamp(22px,2vw,29px);font-weight:500;margin:10px 0 12px}
+.text p{font-size:16px;line-height:1.6;min-height:3.2em}
+.shortcuts,.old{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.shortcuts{margin-top:24px;font-size:15px}
+.shortcuts a,.old a{color:#08618a;text-decoration:underline;text-underline-offset:4px}
+.shortcuts .btn{font-size:14px;background:#09243b;color:white;border-radius:1px;text-decoration:none;padding:13px 20px;font-weight:500}
+.shortcuts .btn:hover{background:#154663}
+h3{margin-top:44px;font-weight:500}
+.old{padding:16px 0;border-top:1px solid #d6dfe5;font-size:15px}
+.old span{color:#46596b;width:160px}
+@media(max-width:900px){.options{grid-template-columns:1fr}.wrap{max-width:620px}.old span{width:100%}.text{padding:20px}.old,.shortcuts{gap:14px}.text p{min-height:0}main{padding:24px 0}}
+@media(max-width:440px){.shortcuts .btn{width:100%}.old{display:grid}}
 </style></head>
 <body><main class="wrap">
 <div class="brand"><img src="assets/logo.svg" alt=""><span>Кириченко<small>Консалтинг</small></span></div>
 <h1>Варианты дизайна сайта</h1>
-<div class="featured"><div><div class="tag">Новый вариант B2</div>
-<h2>Сайт для строительных компаний</h2>
-<p>Пройдите путь от выбора услуги до расчёта взносов. В разделе статей собраны инструкции для подрядчиков с примерами и таблицами.</p>
-<a class="btn" href="b2/index.html">Открыть сайт <b>→</b></a></div>
-<a class="preview" href="b2/index.html"><img src="assets/b2-preview.webp" width="1200" height="750" style="height:auto" alt="Главная страница варианта B2"></a></div>
-<div class="shortcuts"><strong>Посмотреть отдельно</strong><a href="b2/catalog.html">Каталог</a><a href="b2/builders.html">СРО строителей</a><a href="b2/fkr.html">ФКР</a><a href="b2/cost.html">Расчёт</a><a href="b2/blog.html">Статьи</a><a href="b2/stoimost-sro.html">Пример статьи</a></div>
+<div class="options">
+<div class="option">
+<a class="preview" href="b3/index.html"><img src="assets/b3-preview.webp" width="1152" height="755" alt="Вариант B3 со светлой шапкой и фотографией фасада"></a>
+<div class="text"><small>B3 · Golos Text</small><h2>Корпоративный стиль</h2>
+<p>Светлая шапка, компактное меню и крупный заголовок. С первого экрана можно перейти к услугам или запросить консультацию.</p>
+<div class="shortcuts"><a class="btn" href="b3/index.html">Открыть B3 →</a><a href="b3/catalog.html">Каталог</a><a href="b3/builders.html">СРО строителей</a><a href="b3/stoimost-sro.html">Статья</a></div></div></div>
+<div class="option">
+<a class="preview" href="b4/index.html"><img src="assets/b4-preview.webp" width="1152" height="755" alt="Вариант B4 с тёмной шапкой и формой выбора темы"></a>
+<div class="text"><small>B4 · Montserrat</small><h2>Юридический консалтинг</h2>
+<p>Тёмная шапка, строгие прописные заголовки и список направлений. Посетитель сразу выбирает тему консультации.</p>
+<div class="shortcuts"><a class="btn" href="b4/index.html">Открыть B4 →</a><a href="b4/catalog.html">Каталог</a><a href="b4/builders.html">СРО строителей</a><a href="b4/stoimost-sro.html">Статья</a></div></div></div>
+</div>
 <h3>Предыдущие варианты</h3>
+<div class="old"><span>Версия B2</span><a href="b2/index.html">Многостраничный сайт B2</a></div>
 <div class="old"><span>Вторая подборка</span><a href="firm.html">A. Юридическая компания</a><a href="estimate.html">B. Расчёт стоимости</a><a href="guide.html">C. Отраслевой портал</a></div>
 <div class="old"><span>Первая подборка</span><a href="classic.html">01. Классический</a><a href="blackwood.html">02. Blackwood</a><a href="vector.html">03. Акцент на услугах</a></div>
 </main></body></html>
