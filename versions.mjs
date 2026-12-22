@@ -41,6 +41,13 @@ export function generate(id,html,shared){
      .replace(shared.nav,()=>header(version,shared))
    if(landing)out=out.replace(/<main id="main">[\s\S]*?<\/main>/,()=>'<main id="main">'+home(version,shared)+'</main>')
    if(version==='b5')out=refine(id,out,shared)
+   if(version==='b5' && landing){
+     const root=out.replaceAll('href="../"','href="./"')
+       .replace(/href="([a-z0-9-]+\.html)/g,'href="b5/$1')
+       .replace(/(src|href)="\.\.\//g,'$1="')
+       .replace('src="b2/site.js"','src="b2/site.js" data-pages="b5/"')
+     writeFileSync(new URL('index.html',import.meta.url),root)
+   }
    writeFileSync(new URL(version+'/'+id+'.html',import.meta.url),out)
  }
 }

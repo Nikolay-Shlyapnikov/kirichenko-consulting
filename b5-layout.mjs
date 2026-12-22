@@ -30,10 +30,16 @@ function profile(id){
  ${id==='company'?'<a href="#docs">Документы и реквизиты →</a>':'<a href="company.html">О компании и документах →</a>'}</div>
  <img loading="lazy" src="../assets/inspection.webp" alt="Осмотр строительной площадки"></div></section>`
 }
-export function refine(id,html,{team,steps,docs,examples,reasons}){
+export function refine(id,html,{team,steps,docs,examples,reasons,logo}){
  const teamOnly=team.replace('<a href="company.html">О команде и документах →</a>','')
  return html.replace('edition b5','edition b4 b5')
  .replace('</head>','<link rel="stylesheet" href="../b5.css"></head>')
+ .replaceAll(logo,'<a class="brand" href="../"><img src="../assets/wordmark.svg" width="303" height="64" alt="Кириченко Консалтинг"></a>')
+ .replace('<a href="../index.html">← Варианты дизайна</a>','<a href="https://kirichenko-consulting.ru/soglasie/">Обработка данных</a><a href="https://kirichenko-consulting.ru/cookie/">Файлы cookie</a>')
+ .replaceAll('href="index.html"','href="../"')
+ .replace('/b5/index.html"','/"')
+ .replace('<section id="faq"',(id==='nok'?qualification:'')+'<section id="faq"')
+ .replace('<div class="wrap"><h2>Частые вопросы</h2>','<div class="wrap"><div class="row"><h2>Частые вопросы</h2><a href="https://kirichenko-consulting.ru/faq/">Все вопросы и ответы →</a></div>')
  .replace(team,profile(id)).replace(teamOnly,profile(id))
  .replace(steps,workflow).replace(examples,cases).replace(docs,records)
  .replace(reasons,reasons.replace('class="tint"','class="tint deliverables"'))
@@ -41,3 +47,9 @@ export function refine(id,html,{team,steps,docs,examples,reasons}){
  .replace('СРО, с которыми работаем','СРО в работе')
  .replace('клиентов по всей России','клиентов в РФ')
 }
+const qualification=`<section class="wrap"><div class="tag">Независимая оценка квалификации</div><h2>Как выбрать экзамен и центр оценки</h2>
+<div class="grid">
+<div><h3>Уточните трудовую функцию</h3><p>Запишите, за что отвечает специалист на объекте. Главный инженер проекта может организовывать строительство, проектирование или изыскания. Одного названия должности для выбора экзамена недостаточно.</p></div>
+<div><h3>Сверьте требования</h3><p>Найдите квалификацию в реестре НОК. Сопоставьте требования к образованию и опыту с дипломом и документами о стаже. Запишите номер квалификации и список подтверждений.</p></div>
+<div><h3>Подберите центр</h3><p>Проверьте, проводит ли центр экзамен по выбранной квалификации. Уточните место, ближайшую дату, стоимость и срок выдачи результата до оплаты.</p></div></div>
+<div class="actions"><a href="https://nok-nark.ru/">Открыть реестр НОК ↗︎</a><a href="proverka-nrs.html">Проверить запись в НРС →</a></div></section>`

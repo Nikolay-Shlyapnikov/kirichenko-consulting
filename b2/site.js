@@ -1,3 +1,4 @@
+const pagesPath=document.currentScript.dataset.pages||''
 const get=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
 const id=location.pathname.split('/').pop().replace('.html','')||'index'
@@ -68,7 +69,7 @@ if(calc){
     get('.comp').hidden=!sro
     output.innerHTML='<strong>'+(extra?'от '+amt(standard+additional):sum)+'</strong>'+(extra?'КФ ВВ '+amt(standard)+' + КФ ОДО '+amt(additional):label)
     get('.fine').textContent=sro?'Первый уровень. Без членских взносов, страховки и сопровождения.':'Срок и состав работ согласуем до заключения договора.'
-    detail.href=select.value+'.html'
+    detail.href=pagesPath+select.value+'.html'
     detail.hidden=select.value===id
   }
   select.onchange=()=>{checkbox.checked=false;refresh()}
@@ -88,7 +89,7 @@ function find(){
   const rank=([k,[title,desc,body]])=>matches(title,search.value)?3:matches(desc,search.value)?2:matches(body,search.value)?1:0
   Object.entries(pages).filter(rank).sort((a,b)=>rank(b)-rank(a)).forEach(([key,[title]])=>{
     const a=document.createElement('a')
-    a.href=key+'.html'
+    a.href=pagesPath+key+'.html'
     a.textContent=title
     target.append(a)
   })

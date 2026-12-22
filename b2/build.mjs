@@ -28,7 +28,7 @@ function page(id,title,description,content,parents=[],post){
  const crumbs=trail.length?`<div class="wrap trail" aria-label="Хлебные крошки">${trail.map(k=>k===id?(post?'Статья':names[k]):link(k)).join(' / ')}</div>`:''
  const schema=[{ '@type':'Organization',name:legal,url:'https://kirichenko-consulting.ru/',telephone:'+74950673727'}]
  if(trail.length)schema.push({'@type':'BreadcrumbList',itemListElement:trail.map((k,i)=>({'@type':'ListItem',position:i+1,name:names[k],item:base+url(k)}))})
- if(post)schema.push({'@type':'Article',headline:title,description,datePublished:published,dateModified:published,image:new URL('../assets/'+post.photo+'.webp',base).href,mainEntityOfPage:base+url(id)})
+ if(post)schema.push({'@type':'Article',headline:title,description,datePublished:post.published||published,dateModified:post.published||published,image:new URL('../assets/'+post.photo+'.webp',base).href,mainEntityOfPage:base+url(id)})
  meta[id]=[names[id],description,post?.text||'']
  const html=`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,7 +74,7 @@ page('catalog','Каталог услуг для строительных ком
 page('blog','Статьи о СРО, капремонте и специалистах НРС','Пошаговые разборы для строительных компаний с примерами смет, таблицами, инструкциями и ссылками на источники.',banner('Статьи для подрядчиков','Разбираем договоры, расходы и документы на примерах. В каждой статье есть ссылки для самостоятельной проверки.')+`<section class="wrap filtered">${filters([...new Set(articles.map(a=>a.topic))])}${cards(articles)}</section>`)
 for(const [id,[title,desc,data,work,result,article]] of Object.entries(services)){
  const [,parent,...siblings]=categories.find(c=>c.slice(1).includes(id))
- const related=articles.filter(a=>a.id===article||a.service===id)
+ const related=articles.filter(a=>a.id===article||a.service===id||a.also?.includes(id))
  const subs=parent===id?siblings:[parent,...siblings.filter(k=>k!==id)]
  const sections=[['Что понадобится',data+'.'],['Что мы сделаем',work],['Результат',result],['Как определим срок','Сверим дату подачи с готовностью документов. В плане отдельно укажем срок нашей работы и время рассмотрения сторонней организацией.']]
  page(id,title,desc,`<section class="wrap split service"><div><h1>${title}</h1><p>${desc}</p><div class="list">${subs.map(k=>link(k)).join('')}${id==='fkr'?link('examples','Примеры разбора документов'):''}</div>${button('Обсудить задачу',title)}</div>${calc(id)}</section><section class="tint"><div class="wrap columns">${sections.map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</div></section>`+(related.length?feed(related):directory)+faq,['catalog',...(parent!==id?[parent]:[])])
@@ -102,7 +102,7 @@ function prose(text){
 }
 for(const a of articles){
  const toc=a.text.split('\n').filter(l=>l.startsWith('## ')).map((l,i)=>`<a href="#part${i+1}">${l.slice(3)}</a>`).join('')
- page(a.id,a.title,a.desc,`<div class="wrap reader"><article><div class="tag">${a.topic} · 22.12.2026 · ${minutes(a)} мин</div><h1>${a.title}</h1><img src="../assets/${a.photo}.webp" alt="${a.alt}"><details class="mobileToc"><summary>Содержание</summary>${toc}</details>${prose(a.text)}<h2 id="sources">Источники</h2><div class="list">${a.sources.map(([label,href])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><p class="note">Материал подготовлен 22 декабря 2026 года. Перед подачей проверьте действующую редакцию требований и условия вашей процедуры.</p><div class="call"><h3>${link(a.service)} →</h3>${button('Задать вопрос по статье',a.title)}</div></article><div class="toc"><strong>Содержание</strong>${toc}<a href="#sources">Источники</a>${link(a.service,'Услуга · '+names[a.service]+' →')}</div></div>`+feed(articles.filter(x=>x!==a).sort((x,y)=>Number(y.topic===a.topic)-Number(x.topic===a.topic)).slice(0,3)),['blog'],a)
+ page(a.id,a.title,a.desc,`<div class="wrap reader"><article><div class="tag">${a.topic} · ${(a.published||published).split("-").reverse().join(".")} · ${minutes(a)} мин</div><h1>${a.title}</h1><img src="../assets/${a.photo}.webp" alt="${a.alt}"><details class="mobileToc"><summary>Содержание</summary>${toc}</details>${prose(a.text)}<h2 id="sources">Источники</h2><div class="list">${a.sources.map(([label,href])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><p class="note">Материал подготовлен ${a.published?23:22} декабря 2026 года. Перед подачей проверьте действующую редакцию требований и условия вашей процедуры.</p><div class="call"><h3>${link(a.service)} →</h3>${button('Задать вопрос по статье',a.title)}</div></article><div class="toc"><strong>Содержание</strong>${toc}<a href="#sources">Источники</a>${link(a.service,'Услуга · '+names[a.service]+' →')}</div></div>`+feed(articles.filter(x=>x!==a).sort((x,y)=>Number(y.topic===a.topic)-Number(x.topic===a.topic)).slice(0,3)),['blog'],a)
 }
 writeFileSync(new URL('search.js',import.meta.url),'const pages='+JSON.stringify(meta)+';\nconst rates='+JSON.stringify(rates))
 
