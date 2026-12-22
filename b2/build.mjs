@@ -37,7 +37,7 @@ function page(id,title,description,content,parents=[],post){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script></head>
 <body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`
  writeFileSync(new URL(url(id),import.meta.url),html)
- generate(id,html,{nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
+ generate(id,html,{names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
 }
 const banner=(title,desc)=>`<div class="wrap heading"><h1>${title}</h1><p>${desc}</p></div>`
 const range=['builders','design','survey','mchs','fkr','nrs']

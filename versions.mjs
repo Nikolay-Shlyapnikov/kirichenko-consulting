@@ -1,3 +1,4 @@
+import {optimize} from './seo.mjs'
 import {refine} from './b5-layout.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 
@@ -40,12 +41,12 @@ export function generate(id,html,shared){
      .replace('src="search.js"','src="../b2/search.js"').replace('src="site.js"','src="../b2/site.js"')
      .replace(shared.nav,()=>header(version,shared))
    if(landing)out=out.replace(/<main id="main">[\s\S]*?<\/main>/,()=>'<main id="main">'+home(version,shared)+'</main>')
-   if(version==='b5')out=refine(id,out,shared)
+   if(version==='b5')out=optimize(id,refine(id,out,shared),shared).replace('b2/site.js"','b2/site.js?v=2"')
    if(version==='b5' && landing){
      const root=out.replaceAll('href="../"','href="./"')
        .replace(/href="([a-z0-9-]+\.html)/g,'href="b5/$1')
        .replace(/(src|href)="\.\.\//g,'$1="')
-       .replace('src="b2/site.js"','src="b2/site.js" data-pages="b5/"')
+       .replace('src="b2/site.js?v=2"','src="b2/site.js?v=2" data-pages="b5/"')
      writeFileSync(new URL('index.html',import.meta.url),root)
    }
    writeFileSync(new URL(version+'/'+id+'.html',import.meta.url),out)

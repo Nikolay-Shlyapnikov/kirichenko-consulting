@@ -146,7 +146,7 @@ if(matchMedia('(hover: hover) and (min-width:821px)').matches){
 }
 if(matchMedia('(max-width:820px)').matches){
   all('.mega > div').forEach(group=>{
-    const title=group.querySelector('h3')
+    const title=group.querySelector('h3,.menu-title')
     const more=document.createElement('button')
     more.type='button'
     more.setAttribute('aria-expanded','false')

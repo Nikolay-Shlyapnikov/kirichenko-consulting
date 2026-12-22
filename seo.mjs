@@ -1,0 +1,84 @@
+import {pages,guidance} from './semantics.mjs'
+import {createHash} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+
+const site='https://nikolay-shlyapnikov.github.io/kirichenko-consulting/'
+const brand='Кириченко Консалтинг'
+const stylesheet=createHash('sha256').update(readFileSync(new URL('b5.css',import.meta.url))).digest('hex').slice(0,10)
+const absolute=id=>id==='index'?site:site+'b5/'+id+'.html'
+const types={contacts:'ContactPage',company:'AboutPage',catalog:'CollectionPage',blog:'CollectionPage',examples:'CollectionPage'}
+const escape=text=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+const company={'@type':'Organization','@id':site+'#company',name:brand,legalName:'ООО «Кириченко Консалтинг»',url:'https://kirichenko-consulting.ru/',telephone:'+74950673727',email:'info@kirichenko-consulting.ru',taxID:'9729068959',address:{'@type':'PostalAddress',postalCode:'125167',addressLocality:'Москва',streetAddress:'Ленинградский проспект, д. 37',addressCountry:'RU'}}
+const publisher={'@id':company['@id']}
+const website={'@type':'WebSite','@id':site+'#site',name:brand,url:site,inLanguage:'ru',publisher}
+
+function head(id,{names,trail,post,published},title,description){
+ const url=absolute(id)
+ const photo=post?.photo||'2'
+ const image=site+'assets/'+photo+'.webp'
+ const page={'@type':types[id]||'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'ru',isPartOf:{'@id':website['@id']}}
+ const graph=[company,website,page]
+ if(trail.length){
+   page.breadcrumb={'@id':url+'#trail'}
+   graph.push({'@type':'BreadcrumbList',...page.breadcrumb,itemListElement:trail.map((key,i)=>({'@type':'ListItem',position:i+1,name:names[key],item:absolute(key)}))})
+ }
+ if(post){
+   const date=post.published||published
+   page.mainEntity={'@id':url+'#post'}
+   graph.push({'@type':'BlogPosting',...page.mainEntity,mainEntityOfPage:{'@id':page['@id']},headline:post.title,articleSection:post.topic,description,image,datePublished:date,dateModified:date,publisher,inLanguage:'ru'})
+ }else if(guidance[id]){
+   page.mainEntity={'@id':url+'#service'}
+   graph.push({'@type':'Service',...page.mainEntity,name:names[id],serviceType:pages[id][0],description,url,provider:publisher})
+ }
+ return `<title>${escape(title)}</title>
+<meta name="description" content="${escape(description)}">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="${url}">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="${post?'article':'website'}">
+<meta property="og:site_name" content="${brand}">
+<meta property="og:title" content="${escape(title)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:alt" content="${escape(post?.alt||'Фасады делового центра')}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>`
+}
+
+function serviceSection(id,names){
+ const [question,answer,...links]=guidance[id]
+ return `<section class="wrap advice"><h2>${question}</h2><p>${answer}</p>
+ <ul>${links.map(key=>`<li><a href="${key}.html">${names[key]}</a></li>`).join('')}</ul></section>`
+}
+
+export function optimize(id,html,data){
+ const [topic,description=data.post?.desc,heading=topic]=pages[id]
+ if(!description)throw Error('Missing description: '+id)
+ const title=topic+' | '+brand
+ const {trail,names,post}=data
+ // Preserve the approved hero and the full editorial titles.
+ if(id!=='index'&&!post)html=html.replace(/<h1>.*?<\/h1>/,()=>'<h1>'+heading+'</h1>')
+ if(trail.length){
+   const path=trail.map((key,i)=>i===trail.length-1?`<li aria-current="page">${names[key]}</li>`:`<li><a href="${key==='index'?'../':key+'.html'}">${names[key]}</a></li>`).join('')
+   html=html.replace(/<div class="wrap trail"[^>]*>.*?<\/div>/,()=>`<div class="wrap trail" role="navigation" aria-label="Хлебные крошки"><ol>${path}</ol></div>`)
+ }
+ if(guidance[id]){
+   html=html.replace(/<section id="faq"[\s\S]*?<\/section>/,()=>serviceSection(id,names))
+     .replace('<h2>Что понадобится</h2>','<h2>Документы для консультации</h2>')
+     .replace('<h2>Что мы сделаем</h2>','<h2>Что входит в сопровождение</h2>')
+     .replace('<h2>Результат</h2>','<h2>Что вы получите</h2>')
+ }
+ if(id==='catalog'||id==='blog'){
+   html=html.replace('<section class="wrap filtered">','<section class="wrap filtered"><h2 class="sr-only">'+(id==='catalog'?'Направления услуг':'Все статьи')+'</h2>')
+ }
+ if(id==='index')html=html.replace('Направления работы','Услуги для строительных компаний')
+ if(id==='cost')html=html.replace('<div class="table">','<div class="table" role="table" aria-label="Стоимость услуг и взносов">').replace(/<div>(<a [^<]+<\/a>)<span>([^<]+)<\/span><strong>([^<]+)<\/strong><\/div>/g,'<div role="row"><b role="rowheader">$1</b><span role="cell">$2</span><strong role="cell">$3</strong></div>')
+ return html.replace(/<section class="([^"]*deliverables[^"]*)"/,'<section id="deliverables" class="$1"').replace(/<script type="application\/ld\+json">.*?<\/script>/,'')
+  .replace(/<title>.*?<meta name="robots"[^>]*>/,()=>head(id,data,title,description))
+  .replace('href="../b5.css"',`href="../b5.css?v=${stylesheet}"`)
+  .replace(/<header>[\s\S]*?<\/header>/,header=>header.replaceAll('<h3>','<span class="menu-title">').replaceAll('</h3>','</span>').replace('<nav id="nav"','<nav id="nav" aria-label="Основное меню"'))
+  .replace('<div class="foot">','<div class="foot" role="navigation" aria-label="Ссылки в подвале">')
+  .replace('<div class="toc">','<div class="toc" role="navigation" aria-label="Содержание статьи">')
+  .replace('<div class="filter">','<div class="filter" role="search" aria-label="Поиск по разделу">')
+}

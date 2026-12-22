@@ -1,0 +1,30 @@
+import {readFileSync,existsSync,readdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {pages,guidance} from './semantics.mjs'
+
+const read=file=>readFileSync(file,'utf8')
+const seen=new Set()
+const home=read('index.html')
+assert.equal(readdirSync('b5').filter(f=>f.endsWith('.html')).length,Object.keys(pages).length)
+for(const id of Object.keys(pages)){
+ const html=read('b5/'+id+'.html')
+ assert(!html.includes('undefined'),id)
+ for(const pattern of [/<title>(.+?)<\/title>/g,/<meta name="description" content="(.+?)">/g,/<h1[^>]*>(.+?)<\/h1>/g,/<link rel="canonical" href="(.+?)">/g]){
+   const matches=[...html.matchAll(pattern)]
+   assert.equal(matches.length,1,id+' '+pattern)
+   const key=matches[0][0]
+   assert(!seen.has(key),key)
+   seen.add(key)
+   if(id==='index')assert(home.includes(key),key)
+ }
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+ const url=html.match(/rel="canonical" href="([^"]+)"/)[1]
+ assert(graph.some(item=>item['@id']===url+'#page'),id)
+ assert(html.includes('property="og:url" content="'+url+'"'),id)
+ const image=new URL(html.match(/property="og:image" content="([^"]+)"/)[1])
+ assert(existsSync(image.pathname.split('/').slice(-2).join('/')),image.href)
+ if(id!=='index')assert.equal(graph.find(item=>item['@type']==='BreadcrumbList').itemListElement.at(-1).item,url)
+ if(guidance[id])assert(graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
+ if(html.includes('<article ' )&&html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
+}
+console.log('Проверено страниц:',Object.keys(pages).length)
