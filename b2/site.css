@@ -140,3 +140,5 @@ td,th{padding:9px;overflow-wrap:anywhere}
 .fold.expanded>a{padding-left:12px!important}
 }
 @media(min-width:821px){.fold h3 button{display:none}}
+.reader img[src$="article-engineers.webp"],.posts img[src$="article-engineers.webp"]{object-position:center 42%}
+.reader img[src$="article-budget.webp"],.posts img[src$="article-budget.webp"]{object-position:center 60%}
