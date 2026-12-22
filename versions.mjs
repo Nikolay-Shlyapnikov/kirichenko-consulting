@@ -1,6 +1,7 @@
+import {refine} from './b5-layout.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
 
-const versions=['b3','b4']
+const versions=['b3','b4','b5']
 for(const version of versions)mkdirSync(new URL(version+'/',import.meta.url),{recursive:true})
 
 function header(version,{nav,logo,tel,mail}){
@@ -39,6 +40,8 @@ export function generate(id,html,shared){
      .replace('src="search.js"','src="../b2/search.js"').replace('src="site.js"','src="../b2/site.js"')
      .replace(shared.nav,()=>header(version,shared))
    if(landing)out=out.replace(/<main id="main">[\s\S]*?<\/main>/,()=>'<main id="main">'+home(version,shared)+'</main>')
+   if(version==='b5')out=refine(id,out,shared)
    writeFileSync(new URL(version+'/'+id+'.html',import.meta.url),out)
  }
 }
+

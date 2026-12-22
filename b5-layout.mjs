@@ -1,0 +1,43 @@
+const phases=[
+ ['Обсуждаем контракт','Вы присылаете проект договора или ссылку на закупку. Уточняем регион, виды работ и дату подачи.'],
+ ['Согласуем смету и сроки','Показываем обязательные платежи отдельно от стоимости сопровождения. Фиксируем объём работ и сроки в договоре.'],
+ ['Готовим документы','Проверяем сведения о компании, специалистах и выполненных работах. Передаём вам комплект на согласование.'],
+ ['Сопровождаем подачу','Отслеживаем рассмотрение, помогаем ответить на замечания и разбираем с вами принятое решение.']
+]
+const situations=[
+ ['СРО строителей','Два контракта по 55 и 45 млн рублей','Проверить, хватит ли текущего уровня ответственности для второго контракта.','При одновременном учёте обеих сумм обязательства составят 100 млн рублей. Разбираем, как это повлияет на взносы.','urovni-sro'],
+ ['Аккредитация ФКР','Кровля и фасад в одной смете','Подтвердить опыт ремонта кровли по договору, который охватывает несколько видов работ.','Связываем строки сметы с актами приёмки. Видно, какую часть работ уже можно подтвердить и каких документов не хватает.','otbor-fkr'],
+ ['Специалисты НРС','Два инженера с одной фамилией','Установить, какая из двух записей в реестре относится к сотруднику компании.','Сверяем номер записи и профиль работ с документами инженера. Отдельно проверяем его роль в проекте.','proverka-nrs']
+]
+const workflow=`<section class="wrap process" id="process"><div class="tag">Этапы сопровождения</div><h2>Как мы работаем</h2>
+<div class="sequence"><img loading="lazy" src="../assets/plans.webp" alt="Специалист изучает чертежи проекта">
+<ol>${phases.map(([t,d],i)=>`<li><span aria-hidden="true">0${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></div></section>`
+const cases=`<section class="casebook" id="cases"><div class="wrap"><div class="tag">Практика</div><h2>Примеры задач</h2>
+<p>Учебные ситуации из строительного подряда с пошаговыми решениями.</p>
+<div class="grid">${situations.map(([category,title,task,result,slug])=>`<a href="${slug}.html"><small>${category}</small><h3>${title}</h3><p><strong>Задача</strong>${task}</p><p><strong>Решение</strong>${result}</p><span>Читать разбор <b>→</b></span></a>`).join('')}</div></div></section>`
+const records=`<section class="wrap" id="docs"><div class="tag">Юридические сведения</div><h2>Документы и реквизиты</h2>
+<div class="record"><div><h3>ООО «Кириченко Консалтинг»</h3><dl>
+${[['ИНН','9729068959'],['КПП','770301001'],['ОГРН','1177746313810'],['Дата регистрации','29 марта 2017 года']].map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}
+</dl></div><div><h3>Проверка компании</h3>
+<a href="https://egrul.nalog.ru/">Проверить ИНН в ЕГРЮЛ</a>
+<a href="https://kirichenko-consulting.ru/rekvizity/">Полные реквизиты</a>
+<a href="https://kirichenko-consulting.ru/oferta/">Условия оказания услуг</a></div></div></section>`
+function profile(id){
+ return `<section class="profile" id="profile"><div class="wrap"><div><div class="tag">О компании</div><h2>Кириченко Консалтинг</h2>
+ <p>С 2017 года помогаем строительным компаниям, проектировщикам и изыскателям готовиться к контрактам. Работаем дистанционно по всей России.</p>
+ <p>За вашу задачу отвечает один специалист. При необходимости он подключает коллег по лицензированию, СРО или закупкам.</p>
+ <p class="director">Генеральный директор<strong>Эдуард Кириченко</strong></p>
+ ${id==='company'?'<a href="#docs">Документы и реквизиты →</a>':'<a href="company.html">О компании и документах →</a>'}</div>
+ <img loading="lazy" src="../assets/inspection.webp" alt="Осмотр строительной площадки"></div></section>`
+}
+export function refine(id,html,{team,steps,docs,examples,reasons}){
+ const teamOnly=team.replace('<a href="company.html">О команде и документах →</a>','')
+ return html.replace('edition b5','edition b4 b5')
+ .replace('</head>','<link rel="stylesheet" href="../b5.css"></head>')
+ .replace(team,profile(id)).replace(teamOnly,profile(id))
+ .replace(steps,workflow).replace(examples,cases).replace(docs,records)
+ .replace(reasons,reasons.replace('class="tint"','class="tint deliverables"'))
+ .replace('в строительном консалтинге','в отрасли')
+ .replace('СРО, с которыми работаем','СРО в работе')
+ .replace('клиентов по всей России','клиентов в РФ')
+}
