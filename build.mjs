@@ -46,3 +46,4 @@ ${n===2?stats:''}
 
 import './consulting.mjs'
 import './b2/build.mjs'
+import './type-samples.mjs'

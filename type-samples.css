@@ -1,0 +1,27 @@
+@font-face{font-family:Inter;src:url(assets/inter-latin.woff2);font-weight:100 900;font-display:swap;}
+@font-face{font-family:Inter;src:url(assets/inter-cyrillic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:SourceSans;src:url(assets/source-sans-3-latin.woff2);font-weight:200 900;font-display:swap;}
+@font-face{font-family:SourceSans;src:url(assets/source-sans-3-cyrillic.woff2);font-weight:200 900;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:PTSans;src:url(assets/pt-sans-latin-400.woff2);font-weight:400;font-display:swap;}
+@font-face{font-family:PTSans;src:url(assets/pt-sans-cyrillic-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:PTSans;src:url(assets/pt-sans-latin-700.woff2);font-weight:700;font-display:swap;}
+@font-face{font-family:PTSans;src:url(assets/pt-sans-cyrillic-700.woff2);font-weight:700;font-display:swap;unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:PTSerif;src:url(assets/pt-serif-latin-700.woff2);font-weight:700;font-display:swap;}
+@font-face{font-family:PTSerif;src:url(assets/pt-serif-cyrillic-700.woff2);font-weight:700;font-display:swap;unicode-range:U+0400-045F,U+2116}
+body{background:#f4f5f6;font-family:Golos,Arial,sans-serif}
+main{width:min(94%,1480px);margin:auto}
+.intro{padding:36px 0}
+.intro a{color:#08618a;text-decoration:underline;text-underline-offset:4px}
+.intro h1{font-size:clamp(29px,4vw,42px);margin:22px 0 10px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.samples section{padding:0;background:white;display:grid;grid-template-rows:auto 1fr auto;border:1px solid #d6dfe5}
+.caption{display:flex;justify-content:space-between;align-items:center;font-family:Golos,Arial,sans-serif;padding:18px 5%;gap:8px;flex-wrap:wrap}
+.caption h2{font-size:19px}
+.caption small{color:#536273}
+.samples .hero .wrap{padding:36px 0}
+.samples h3{font-family:var(--title);font-weight:var(--weight);margin:0 0 14px;font-size:23px}
+.samples .hero h3{font-size:clamp(22px,2.4vw,35px);margin-top:18px;text-transform:uppercase;letter-spacing:-.012em;line-height:1.26}
+.samples .excerpt{padding:25px 0;min-height:188px}
+.samples .edition p{font-size:16px;line-height:1.6;margin:0}
+@media(max-width:980px){main{max-width:720px}.samples{grid-template-columns:1fr}.samples .hero h3{font-size:clamp(20px,5.75vw,34px)}.samples .excerpt{min-height:0}}
+@media(max-width:500px){.caption h2{font-size:17px}.caption small{font-size:12px}.intro p{font-size:16px}.samples .hero .wrap{padding:28px 0}}

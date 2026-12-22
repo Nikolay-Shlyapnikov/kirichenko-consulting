@@ -65,17 +65,17 @@
 .b4 .bar{min-height:80px;font-size:14px}
 .b4 .location{border-left:1px solid #ffffff38;padding-left:22px}
 .b4 .location small{color:#ccd4db;font-size:13px}
-.b4 .bar .btn{color:#edc988;min-height:40px;font-size:14px;font-weight:500;padding:9px 18px}
+.b4 .bar .btn{color:#edc988;min-height:40px;font-size:14px;font-weight:600;padding:9px 18px}
 .b4 .bar .btn:hover{color:var(--ink)}
 .b4 .bar a:hover{color:var(--gold)}
 .b4 nav{background:#102c45;border-top:1px solid #ffffff1f}
-.b4 .links{font-size:14px;font-weight:500;min-height:51px}
+.b4 .links{font-size:14px;font-weight:550;min-height:51px}
 .b4 .brand{font-size:21px}
 .b4 .brand small{letter-spacing:3.6px}
 .b4 .hero:before{left:23%;background:url(assets/2.webp) center 50%/cover}
 .b4 .hero:after{background:linear-gradient(90deg,#081c30 23%,#081c30eb 35%,#081c304d 89%),linear-gradient(0deg,#061629aa,#18324c27)}
 .b4 .hero .wrap{padding:clamp(62px,5.6vw,104px) 0}
-.b4 .hero h1{text-transform:uppercase;letter-spacing:.005em;font-weight:400;font-size:clamp(34px,3.05vw,48px);line-height:1.32;margin:22px 0}
+.b4 .hero h1{text-transform:uppercase;letter-spacing:-.012em;font-weight:600;font-size:clamp(34px,3.05vw,48px);line-height:1.32;margin:22px 0}
 .b4 .hero p{font-size:17px;max-width:620px}
 .b4 .consult{background:none;padding:0;margin-top:32px;max-width:620px}
 .b4 .consult label{font-size:14px;font-weight:450;margin:0 0 10px}
@@ -92,9 +92,9 @@
 .b4 .catalog svg{display:none}
 .b4 .heading{border-bottom:1px solid var(--line);padding-bottom:40px}
 .b4 .table a,.b4 .table strong{font-size:16px}
-.b4 h2{font-weight:480}
-.b4 .row h2,.b4 #faq h2{text-transform:uppercase;letter-spacing:.025em;font-size:clamp(24px,2vw,31px)}
-.b4 .reader h1,.b4 .heading h1,.b4 .service h1{font-weight:460}
+.b4 h2,.b4 h3{font-weight:570}
+.b4 .row h2,.b4 #faq h2{text-transform:uppercase;letter-spacing:.008em;font-size:clamp(24px,2vw,31px)}
+.b4 .reader h1,.b4 .heading h1,.b4 .service h1{font-weight:600}
 #toggle{width:42px;height:44px;flex-shrink:0}
 #toggle span{display:block;width:23px;margin:auto;height:16px;border-block:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
 @media(min-width:821px){
@@ -207,3 +207,9 @@
 .edition .reader .tag{font-size:10px}
 .edition .reader .tag:before{display:none}
 }
+
+.b4 .btn{font-weight:600}
+.b4 .hero p,.b4 .heading p,.b4 .service p{font-weight:440}
+.b4 .numbers strong{font-weight:550}
+.b4 nav h3{font-weight:600}
+.b4 .reader h2{font-weight:600}
