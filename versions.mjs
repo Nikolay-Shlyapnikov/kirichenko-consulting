@@ -48,7 +48,7 @@ export function generate(id,html,shared){
      const extra=out.match(/<section class="wrap (?:credentials|history|checklist|advice)"[^>]*>[\s\S]*?<\/section>/g)||[]
      const texts=[shared.post?.text||'',out.match(/<h1>(.*?)<\/h1>/)[1],...extra].join(' ')
      shared.search[id]=[shared.names[id],out.match(/<meta name="description" content="([^"]+)"/)[1],texts.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()]
-     out=out.replace('../b2/search.js','../b5-search.js?v=30')
+     out=out.replace('../b2/search.js','../b5-search.js?v=31')
    }
    if(version==='b5' && landing){
      const root=out.replaceAll('href="../"','href="./"')

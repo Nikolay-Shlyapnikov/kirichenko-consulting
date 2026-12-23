@@ -31,21 +31,21 @@ const feedback=[
  ['Рашид М.','29 марта 2021','Подготовка к тендеру','Подрядчику требовалось одновременно решить вопросы с СРО и ФКР. Менеджер разобрал с ним документы по обоим направлениям. Комплект подготовили к сроку подачи заявки.','tender','Тендерное сопровождение'],
  ['Partner Y.','3 сентября 2020','Подбор специалистов','Руководитель юридического отдела описывает две связанные задачи. Нужно было найти специалистов и обновить сведения в выписке СРО. Автор особо отметил скорость ответов менеджера.','nrs','Специалисты НРС']
 ]
-const history=`<section class="wrap history" id="archive"><div class="tag">Архив K-GROUP · 2020-2022</div>
-<h2>Отзывы о работе К-ГРУПП</h2>
-<p>Здесь кратко пересказаны отзывы клиентов К-ГРУПП. Они относятся к предыдущей компании Эдуарда Кириченко. Рекомендации по работе ООО «Кириченко Консалтинг» можно <a href="#recommendations">запросить отдельно</a>.</p>
+const history=`<section class="wrap history" id="archive"><div class="tag">Архив проектов · 2020-2022</div>
+<h2>Отзывы о сопровождении проектов</h2>
+<p>Краткие пересказы отзывов клиентов из практики Эдуарда Кириченко.</p>
 <div class="feedback">${feedback.map(([author,date,topic,story,slug,label])=>`<article><div><strong>${author}</strong><small>${date}</small></div><h3>${topic}</h3><p>${story}</p><a href="${slug}.html">${label} →</a></article>`).join('')}</div>
-<a href="https://k-groupmsk.ru/soprovogdenie-sro#:~:text=Отзывы%20и%20рейтинг">Оригиналы отзывов на сайте K-GROUP ↗</a></section>`
+</section>`
 
 const trustBlock=`<section class="tint"><div class="wrap columns proof">
 <div><div class="tag">Профессиональный опыт</div><h2>Аккредитации при СРО</h2><p>Десять архивных свидетельств ИП Кириченко по строительству, проектированию и инженерным изысканиям.</p><a href="company.html#accreditations">Посмотреть свидетельства →</a></div>
-<div><div class="tag">Рекомендации</div><h2>Отзывы клиентов</h2><p>Архив отзывов о К-ГРУПП и запрос рекомендаций по текущим проектам «Кириченко Консалтинг».</p><a href="reviews.html">Перейти к отзывам →</a></div>
+<div><div class="tag">Рекомендации</div><h2>Отзывы клиентов</h2><p>Как подрядчики готовились к вступлению в СРО, подаче заявок на отбор ФКР и участию в тендерах.</p><a href="reviews.html">Перейти к отзывам →</a></div>
 </div></section>`
 
 export function populate(id,html,{trust}){
  html=html.replace('<a href="company.html#docs">','<a href="company.html#accreditations">Аккредитации СРО</a><a href="company.html#docs">')
  if(id==='index')html=html.replace(trust,trustBlock)
- if(id==='company')html=html.replace('<section class="wrap" id="docs">',registry+'<section class="wrap" id="docs">').replace('Нужен пример работы в вашем регионе? Укажите вид договора и задачу. Уточним, какими рекомендациями можно поделиться с согласия клиентов.','Почитайте архивные отзывы о К-ГРУПП или запросите рекомендации по проектам «Кириченко Консалтинг».').replace('Запросить рекомендации →','Отзывы и рекомендации →')
+ if(id==='company')html=html.replace('<section class="wrap" id="docs">',registry+'<section class="wrap" id="docs">').replace('Нужен пример работы в вашем регионе? Укажите вид договора и задачу. Уточним, какими рекомендациями можно поделиться с согласия клиентов.','Прочитайте отзывы о сопровождении проектов или запросите рекомендации по вашему направлению.').replace('Запросить рекомендации →','Отзывы и рекомендации →')
  if(id==='reviews')html=html.replace(/Публичных отзывов[^<]+/,'Как подрядчики готовились к вступлению в СРО и отборам ФКР. Ниже можно запросить рекомендации по своему региону или оставить отзыв.').replace('<section class="wrap columns">',history+'<section id="recommendations" class="wrap columns">')
  if(checks[id]){
    const [heading,...steps]=checks[id]
