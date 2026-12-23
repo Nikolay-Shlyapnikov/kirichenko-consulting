@@ -24,7 +24,7 @@ ${[['ИНН','9729068959'],['КПП','770301001'],['ОГРН','1177746313810'],[
 <a href="https://kirichenko-consulting.ru/oferta/">Условия оказания услуг</a></div></div></section>`
 const directorVideo=`<figure class="director-video">
  <div class="movie">
-  <video controls playsinline preload="none" width="1920" height="1080" poster="../assets/company-poster.webp" aria-label="Как попасть в реестр подрядчиков ФКР. Эдуард Кириченко">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="../assets/eduard-company.webp" aria-label="Как попасть в реестр подрядчиков ФКР. Эдуард Кириченко">
    <source src="../assets/company.mp4" type="video/mp4">
    <a href="../assets/company.mp4">Открыть видео</a>
   </video>
@@ -58,7 +58,7 @@ function profile(id){
 export function refine(id,html,{team,steps,docs,examples,reasons,logo}){
  const teamOnly=team.replace('<a href="company.html">О команде и документах →</a>','')
  return html.replace('edition b5','edition b4 b5')
- .replace('</head>','<link rel="stylesheet" href="../b5.css">'+(id==='index'?'<link rel="stylesheet" href="../director-video.css">':'')+'</head>')
+ .replace('</head>','<link rel="stylesheet" href="../b5.css">'+(id==='index'?'<link rel="stylesheet" href="../director-video.css?v=2">':'')+'</head>')
  .replaceAll(logo,'<a class="brand" href="../"><img src="../assets/wordmark.svg?v=montserrat" width="320" height="79" alt="Кириченко Консалтинг"></a>')
  .replace('<a href="../index.html">← Варианты дизайна</a>','<a href="https://kirichenko-consulting.ru/soglasie/">Обработка данных</a><a href="https://kirichenko-consulting.ru/cookie/">Файлы cookie</a>')
  .replaceAll('href="index.html"','href="../"')

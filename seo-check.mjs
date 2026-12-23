@@ -33,7 +33,7 @@ for(const id of Object.keys(pages)){
    const questions=main.split('id="faq"')[1].split('</section>')[0].match(/<summary>[^<]+/g)||[]
    assert(new Set(questions).size>=(id==='fkr'?18:10),id+' FAQ')
    assert(main.includes('download="'+id+'.txt"')&&main.includes('data-kind="'+id+'"'),id+' tool')
-   assert(main.includes('../assets/eduard.png')&&existsSync('assets/eduard.png'),id+' portrait')
+   assert(main.includes('../assets/eduard-company.webp')&&existsSync('assets/eduard-company.webp'),id+' portrait')
    const cover=main.match(/url\('\.\.\/(assets\/[a-z0-9/-]+\.webp)'\)/)
    assert(cover&&existsSync(cover[1]),id+' cover')
    assert(!main.includes(']('),id+' markdown')

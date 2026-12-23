@@ -86,7 +86,7 @@ export function serviceTools(id,html,page){
  ${id==='fkr'?'<p><a href="#otbory">К графику отборов по регионам ↓</a></p>':''}<div class="tool-help">${help}</div>
  <div class="tool-doc" id="blank"><div><h3>${doc}</h3><p>${fields.split(';').join(' · ')}</p></div><a download="${id}.txt" href="data:text/plain;charset=utf-8,%EF%BB%BF${encodeURIComponent(sample)}">Скачать шаблон (TXT) ↓</a></div></section>`
  const trust=`<section class="wrap credentials-service"><div class="tag">Работаем дистанционно по России</div><h2>Эдуард Кириченко</h2>
- <div class="chief"><img src="../assets/eduard.png" width="640" height="640" loading="lazy" alt="Эдуард Кириченко"><div><h3>Генеральный директор «Кириченко Консалтинг»</h3>
+ <div class="chief"><img src="../assets/eduard-company.webp" width="1533" height="1026" loading="lazy" alt="Эдуард Кириченко"><div><h3>Генеральный директор «Кириченко Консалтинг»</h3>
  <p>С 2017 года помогаем строительным компаниям, проектировщикам и изыскателям. С вами на связи один координатор. Он соберёт вопросы по ${topic}, согласует этапы и сообщит, когда понадобятся оригиналы.</p>
  <p><b>60+ СРО в работе · 5 000 клиентов в России</b></p><a href="company.html">О компании и реквизиты →</a></div></div>
  <h3>Аккредитации при СРО</h3><p>Свидетельства выданы Эдуарду Кириченко как индивидуальному предпринимателю. В архиве есть документы объединений Татарстана, Екатеринбурга и Нижнего Новгорода.</p>
