@@ -35,7 +35,7 @@ export function refine(id,html,{team,steps,docs,examples,reasons,logo}){
  return html.replace('edition b5','edition b4 b5')
  .replace('</head>','<link rel="stylesheet" href="../b5.css"></head>')
  .replace('href="../assets/logo.svg"','href="../assets/monogram.svg"')
- .replaceAll(logo,'<a class="brand" href="../"><img src="../assets/wordmark.svg?v=classic" width="320" height="64" alt="Кириченко Консалтинг"></a>')
+ .replaceAll(logo,'<a class="brand" href="../"><img src="../assets/wordmark.svg?v=classic2" width="320" height="64" alt="Кириченко Консалтинг"></a>')
  .replace('<a href="../index.html">← Варианты дизайна</a>','<a href="https://kirichenko-consulting.ru/soglasie/">Обработка данных</a><a href="https://kirichenko-consulting.ru/cookie/">Файлы cookie</a>')
  .replaceAll('href="index.html"','href="../"')
  .replace('/b5/index.html"','/"')
