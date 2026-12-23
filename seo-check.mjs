@@ -24,7 +24,10 @@ for(const id of Object.keys(pages)){
  const image=new URL(html.match(/property="og:image" content="([^"]+)"/)[1])
  assert(existsSync(image.pathname.split('/').slice(-2).join('/')),image.href)
  if(id!=='index')assert.equal(graph.find(item=>item['@type']==='BreadcrumbList').itemListElement.at(-1).item,url)
- if(guidance[id])assert(graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
+ if(guidance[id])assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
  if(html.includes('<article ' )&&html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
 }
+assert.equal((read('b5/company.html').match(/Открыть скан/g)||[]).length,10)
+assert.equal((read('b5/reviews.html').match(/<article>/g)||[]).length,4)
+assert(home.includes('b5/company.html#accreditations'))
 console.log('Проверено страниц:',Object.keys(pages).length)

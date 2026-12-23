@@ -1,3 +1,4 @@
+import {populate} from './archive.mjs'
 import {optimize} from './seo.mjs'
 import {refine} from './b5-layout.mjs'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -41,7 +42,13 @@ export function generate(id,html,shared){
      .replace('src="search.js"','src="../b2/search.js"').replace('src="site.js"','src="../b2/site.js"')
      .replace(shared.nav,()=>header(version,shared))
    if(landing)out=out.replace(/<main id="main">[\s\S]*?<\/main>/,()=>'<main id="main">'+home(version,shared)+'</main>')
-   if(version==='b5')out=optimize(id,refine(id,out,shared),shared).replace('b2/site.js"','b2/site.js?v=2"')
+   if(version==='b5'){
+     out=optimize(id,populate(id,refine(id,out,shared),shared),shared).replace('b2/site.js"','b2/site.js?v=2"')
+     const extra=out.match(/<section class="wrap (?:credentials|history|checklist|advice)"[^>]*>[\s\S]*?<\/section>/g)||[]
+     const texts=[shared.post?.text||'',out.match(/<h1>(.*?)<\/h1>/)[1],...extra].join(' ')
+     shared.search[id]=[shared.names[id],out.match(/<meta name="description" content="([^"]+)"/)[1],texts.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()]
+     out=out.replace('../b2/search.js','../b5-search.js')
+   }
    if(version==='b5' && landing){
      const root=out.replaceAll('href="../"','href="./"')
        .replace(/href="([a-z0-9-]+\.html)/g,'href="b5/$1')

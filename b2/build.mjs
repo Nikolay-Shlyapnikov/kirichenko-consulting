@@ -23,6 +23,7 @@ const footer=`<footer><div class="wrap"><div class="row"><h2>Обсудить в
 const published='2026-12-22'
 const base='https://nikolay-shlyapnikov.github.io/kirichenko-consulting/b2/'
 const meta={}
+const search={}
 function page(id,title,description,content,parents=[],post){
  const trail=id==='index'?[]:['index',...parents,id]
  const crumbs=trail.length?`<div class="wrap trail" aria-label="Хлебные крошки">${trail.map(k=>k===id?(post?'Статья':names[k]):link(k)).join(' / ')}</div>`:''
@@ -37,7 +38,7 @@ function page(id,title,description,content,parents=[],post){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script></head>
 <body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`
  writeFileSync(new URL(url(id),import.meta.url),html)
- generate(id,html,{names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
+ generate(id,html,{search,names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
 }
 const banner=(title,desc)=>`<div class="wrap heading"><h1>${title}</h1><p>${desc}</p></div>`
 const range=['builders','design','survey','mchs','fkr','nrs']
@@ -107,3 +108,5 @@ for(const a of articles){
 writeFileSync(new URL('search.js',import.meta.url),'const pages='+JSON.stringify(meta)+';\nconst rates='+JSON.stringify(rates))
 
 
+
+writeFileSync(new URL('../b5-search.js',import.meta.url),'const pages='+JSON.stringify(search)+';\nconst rates='+JSON.stringify(rates))
