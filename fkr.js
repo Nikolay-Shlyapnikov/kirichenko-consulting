@@ -100,7 +100,7 @@
       const days=(Date.parse(row.date)-Date.parse(today))/86400000
       if(row.group===0)add(end,'small','До даты подачи: '+days+' дн.').className=days<=3?'urgent':'remaining'
       add(end,'a','№ '+row.number+' в ЕИС ↗').href =
-        'https://zakupki.gov.ru/epz/order/extendedsearch/results.html?searchString='+encodeURIComponent(row.number)
+        'https://zakupki.gov.ru/epz/order/notice/po615/view/common-info.html?regNumber='+encodeURIComponent(row.number)
       add(end,'button','Обсудить отбор →').onclick=()=>document.dispatchEvent(new CustomEvent('notice-request',{detail:row}))
     }
     more.hidden = limit >= visible.length
