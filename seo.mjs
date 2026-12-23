@@ -49,6 +49,20 @@ function head(id,{names,trail,post,published,ordered},title,description){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>`
 }
 
+const guides=new Map(readFileSync(new URL('./editorial/services.md',import.meta.url),'utf8')
+ .trim().split(/^# /m).slice(1).map(block=>{
+   const [id,title,...lines]=block.trim().split(/\r?\n/)
+   const topics=[],questions=[]
+   for(let i=0;i<lines.length;i+=2){
+     const heading=lines[i],body=lines[i+1]
+     if(!heading||!body)throw Error('Incomplete service guide: '+id)
+     if(heading.startsWith('?'))questions.push(`<details><summary>${heading.slice(1)}</summary><p>${body}</p></details>`)
+     else topics.push(`<div><h3>${heading}</h3><p>${body}</p></div>`)
+   }
+   return [id,{overview:`<section class="wrap service-guide"><h2>${title}</h2>${topics.join('')}</section>`,
+     faq:`<section class="wrap" id="faq"><h2>Частые вопросы</h2>${questions.join('')}</section>`}]
+ }))
+
 function serviceSection(id,names){
  const [question,answer,...links]=guidance[id]
  return `<section class="wrap advice"><h2>${question}</h2><p>${answer}</p>
@@ -67,7 +81,27 @@ export function optimize(id,html,data){
    html=html.replace(/<div class="wrap trail"[^>]*>.*?<\/div>/,()=>`<div class="wrap trail" role="navigation" aria-label="Хлебные крошки"><ol>${path}</ol></div>`)
  }
  if(guidance[id]){
-   html=html.replace(/<section id="faq"[\s\S]*?<\/section>/,()=>serviceSection(id,names))
+   const guide=guides.get(id)
+   if(id==='fkr')html=html.replace('</head>','<link rel="stylesheet" href="../fkr.css"><script defer src="../fkr.js"></script></head>')
+     .replace('<section class="wrap checklist">',`<section class="wrap" id="otbory">
+       <div class="tag">Капитальный ремонт · 615-ПП</div>
+       <h2>График предварительных отборов</h2>
+       <p>До 100 извещений за последний месяц. Точное время окончания подачи заявок и статус процедуры проверьте в <a href="https://zakupki.gov.ru/epz/order/extendedsearch/results.html">ЕИС</a>.</p>
+       <div class="selection" hidden>
+         <label>Регион<select><option value="">Все регионы</option></select></label>
+         <label>Вид работ<select><option value="">Все работы</option></select></label>
+         <label>Срок подачи<select><option value="">Все сроки</option></select></label>
+         <button type="button">Сбросить</button>
+       </div>
+       <small role="status">Загружаем данные ГосПлана…</small>
+       <noscript>Для просмотра графика включите JavaScript.</noscript>
+       <div class="notices"></div>
+       <button class="more" hidden>Показать ещё</button>
+       <button class="btn" data-open="Аккредитация ФКР">Обсудить участие <b>→</b></button>
+     </section>$&`)
+   if(guide)html=html.replace('</head>','<link rel="stylesheet" href="../service-guide.css"></head>')
+     .replace('<section class="wrap checklist">',guide.overview+'$&')
+   html=html.replace(/<section id="faq"[\s\S]*?<\/section>/,()=>(guide?.faq||'')+serviceSection(id,names))
      .replace('<h2>Что понадобится</h2>','<h2>Документы для консультации</h2>')
      .replace('<h2>Что мы сделаем</h2>','<h2>Что входит в сопровождение</h2>')
      .replace('<h2>Результат</h2>','<h2>Что вы получите</h2>')

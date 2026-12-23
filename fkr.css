@@ -1,0 +1,16 @@
+#otbory [hidden]{display:none}
+#otbory .selection{display:flex;flex-wrap:wrap;gap:16px;align-items:end;background:#f2f5f7;padding:22px;margin:26px 0 16px}
+#otbory label{flex:1 1 200px;min-width:0;font-size:15px}
+#otbory select{display:block;width:100%;margin-top:7px;background:white;color:inherit;border:1px solid #becbd3;padding:10px;font:inherit;height:46px}
+#otbory .selection button,#otbory .more{color:var(--brown);text-decoration:underline;text-underline-offset:4px;padding:12px}
+#otbory article{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 0;border-top:1px solid #ccd3d9;overflow-wrap:anywhere}
+#otbory .notices{margin:18px 0 10px}
+#otbory small{display:block;color:#546476}
+#otbory h3{margin:6px 0 10px}
+#otbory summary,#otbory a{color:var(--brown);text-decoration:underline;text-underline-offset:4px}
+#otbory summary:after{content:' +'}
+#otbory details[open] summary:after{content:' −'}
+#otbory strong{display:block;margin-bottom:8px}
+#otbory .more{margin-right:22px}
+#otbory+.service-guide{padding-top:0}
+@media(max-width:760px){#otbory article{grid-template-columns:minmax(0,1fr)}#otbory .selection{padding:14px}#otbory .more{display:block;margin:0 0 16px;padding-left:0}}
