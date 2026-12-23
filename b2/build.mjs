@@ -2,7 +2,13 @@ import {generate} from '../versions.mjs'
 import {writeFileSync} from 'node:fs'
 import {tel,mail,brand,stats,groups,icon,prices,faq,about} from '../consulting.mjs'
 import {categories,services} from './services.mjs'
-import {articles} from './articles.mjs'
+import {articles as archive} from './articles.mjs'
+import {library} from '../editorial/library.mjs'
+
+for(const articles of [archive,library]){
+const current=articles===library
+const ordered=current?blogOrder(articles):articles
+const guideLinks={nopriz:'stazh-nrs',sro:'region-sro',fkr:'otbor-fkr',audit:'specialisty-dlya-sro',nrs:'proverka-nrs',nok:'vybor-cok',builders:'stoimost-sro',licenses:'raboty-mchs'}
 const logo=brand.replace('#top','index.html').replace('assets/','../assets/')
 const names={index:'Главная',catalog:'Услуги',cost:'Стоимость',company:'О компании',reviews:'Отзывы',blog:'Статьи',contacts:'Контакты',examples:'Примеры задач'}
 for (const [k,v] of Object.entries(services)) names[k]=v[0]
@@ -37,8 +43,8 @@ function page(id,title,description,content,parents=[],post){
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../consulting.css"><link rel="stylesheet" href="site.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script></head>
 <body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`
- writeFileSync(new URL(url(id),import.meta.url),html)
- generate(id,html,{search,names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
+ if(!current)writeFileSync(new URL(url(id),import.meta.url),html)
+ generate(id,html,{ordered,current,search,names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
 }
 const banner=(title,desc)=>`<div class="wrap heading"><h1>${title}</h1><p>${desc}</p></div>`
 const range=['builders','design','survey','mchs','fkr','nrs']
@@ -72,13 +78,20 @@ page('examples','Примеры задач подрядчиков','Как пр�
 page('contacts','Контакты и реквизиты','Адрес офиса в Москве, телефон, электронная почта и реквизиты компании.',banner('Связаться с нами','При первом обращении достаточно указать регион, вид работ и срок. Для разбора закупки приложите ссылку на извещение.')+contactBlock+docs)
 const filters=topics=>`<div class="filter"><input type="search" aria-label="Поиск в разделе" placeholder="Введите название или вопрос"><select aria-label="Раздел"><option value="">Все темы</option>${topics.map(t=>`<option>${t}</option>`).join('')}</select></div><p hidden id="empty">Ничего не найдено. Попробуйте другое слово или выберите все темы.</p>`
 page('catalog','Каталог услуг для строительных компаний','СРО, специалисты, лицензии, закупки, аккредитация подрядчиков и строительные споры.',banner('Каталог услуг','Выберите направление или найдите услугу по названию.')+`<section class="wrap filtered">${filters(categories.map(c=>c[0]))}${catalog()}</section>`+faq)
-page('blog','Статьи о СРО, капремонте и специалистах НРС','Пошаговые разборы для строительных компаний с примерами смет, таблицами, инструкциями и ссылками на источники.',banner('Статьи для подрядчиков','Разбираем договоры, расходы и документы на примерах. В каждой статье есть ссылки для самостоятельной проверки.')+`<section class="wrap filtered">${filters([...new Set(articles.map(a=>a.topic))])}${cards(articles)}</section>`)
+page('blog','Статьи о СРО, капремонте и специалистах НРС','Пошаговые разборы для строительных компаний с примерами смет, таблицами, инструкциями и ссылками на источники.',banner('Статьи для подрядчиков',current?'30 практических разборов для строителей, проектировщиков и изыскателей. Выберите тему или найдите статью по вопросу, номеру закона или виду работ.':'Разбираем договоры, расходы и документы на примерах. В каждой статье есть ссылки для самостоятельной проверки.')+`<section class="wrap filtered">${filters([...new Set(articles.map(a=>a.topic))])}${cards(ordered)}</section>`)
 for(const [id,[title,desc,data,work,result,article]] of Object.entries(services)){
  const [,parent,...siblings]=categories.find(c=>c.slice(1).includes(id))
  const related=articles.filter(a=>a.id===article||a.service===id||a.also?.includes(id))
+ if(current){
+   const priority=guideLinks[id]
+   const chosen=articles.find(a=>a.id===priority)
+   if(chosen&&!related.includes(chosen))related.push(chosen)
+   if(id==='licenses')related.push(articles.find(a=>a.id==='raboty-heritage'))
+   related.sort((a,b)=>Number(b.id===priority)-Number(a.id===priority)||Number(b.service===id)-Number(a.service===id))
+ }
  const subs=parent===id?siblings:[parent,...siblings.filter(k=>k!==id)]
  const sections=[['Что понадобится',data+'.'],['Что мы сделаем',work],['Результат',result],['Как определим срок','Сверим дату подачи с готовностью документов. В плане отдельно укажем срок нашей работы и время рассмотрения сторонней организацией.']]
- page(id,title,desc,`<section class="wrap split service"><div><h1>${title}</h1><p>${desc}</p><div class="list">${subs.map(k=>link(k)).join('')}${id==='fkr'?link('examples','Примеры разбора документов'):''}</div>${button('Обсудить задачу',title)}</div>${calc(id)}</section><section class="tint"><div class="wrap columns">${sections.map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</div></section>`+(related.length?feed(related):directory)+faq,['catalog',...(parent!==id?[parent]:[])])
+ page(id,title,desc,`<section class="wrap split service"><div><h1>${title}</h1><p>${desc}</p><div class="list">${subs.map(k=>link(k)).join('')}${id==='fkr'?link('examples','Примеры разбора документов'):''}</div>${button('Обсудить задачу',title)}</div>${calc(id)}</section><section class="tint"><div class="wrap columns">${sections.map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</div></section>`+(related.length?feed(current?related.slice(0,3):related):directory)+faq,['catalog',...(parent!==id?[parent]:[])])
 }
 const compare=`<form class="compare"><h3>Сравните свои предложения</h3><p class="note">Введите суммы в рублях. В первую строку включите все разовые взносы, в последнюю все прочие расходы за год без повторов.</p>
 <div class="pair"><b>Расход</b><b>СРО А</b><b>СРО Б</b></div>
@@ -103,10 +116,23 @@ function prose(text){
 }
 for(const a of articles){
  const toc=a.text.split('\n').filter(l=>l.startsWith('## ')).map((l,i)=>`<a href="#part${i+1}">${l.slice(3)}</a>`).join('')
- page(a.id,a.title,a.desc,`<div class="wrap reader"><article><div class="tag">${a.topic} · ${(a.published||published).split("-").reverse().join(".")} · ${minutes(a)} мин</div><h1>${a.title}</h1><img src="../assets/${a.photo}.webp" alt="${a.alt}"><details class="mobileToc"><summary>Содержание</summary>${toc}</details>${prose(a.text)}<h2 id="sources">Источники</h2><div class="list">${a.sources.map(([label,href])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><p class="note">Материал подготовлен ${a.published?23:22} декабря 2026 года. Перед подачей проверьте действующую редакцию требований и условия вашей процедуры.</p><div class="call"><h3>${link(a.service)} →</h3>${button('Задать вопрос по статье',a.title)}</div></article><div class="toc"><strong>Содержание</strong>${toc}<a href="#sources">Источники</a>${link(a.service,'Услуга · '+names[a.service]+' →')}</div></div>`+feed(articles.filter(x=>x!==a).sort((x,y)=>Number(y.topic===a.topic)-Number(x.topic===a.topic)).slice(0,3)),['blog'],a)
+ page(a.id,a.title,a.desc,`<div class="wrap reader"><article><div class="tag">${a.topic} · ${(a.published||published).split("-").reverse().join(".")} · ${minutes(a)} мин</div><h1>${a.title}</h1><img src="../assets/${a.photo}.webp" alt="${a.alt}"><details class="mobileToc"><summary>Содержание</summary>${toc}</details>${prose(a.text)}<h2 id="sources">Источники</h2><div class="list">${a.sources.map(([label,href])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><p class="note">${a.updated?'Обновлено 23 декабря 2026 года.':'Материал подготовлен '+(a.published?23:22)+' декабря 2026 года.'} Перед подачей проверьте действующую редакцию требований и условия вашей процедуры.</p><div class="call"><h3>${link(a.service)} →</h3>${button('Задать вопрос по статье',a.title)}</div></article><div class="toc"><strong>Содержание</strong>${toc}<a href="#sources">Источники</a>${link(a.service,'Услуга · '+names[a.service]+' →')}</div></div>`+feed(articles.filter(x=>x!==a).sort((x,y)=>relevance(a,y)-relevance(a,x)).slice(0,3)),['blog'],a)
 }
-writeFileSync(new URL('search.js',import.meta.url),'const pages='+JSON.stringify(meta)+';\nconst rates='+JSON.stringify(rates))
+if(!current)writeFileSync(new URL('search.js',import.meta.url),'const pages='+JSON.stringify(meta)+';\nconst rates='+JSON.stringify(rates))
 
+if(current)writeFileSync(new URL('../b5-search.js',import.meta.url),'const pages='+JSON.stringify(search)+';\nconst rates='+JSON.stringify(rates))
 
-
-writeFileSync(new URL('../b5-search.js',import.meta.url),'const pages='+JSON.stringify(search)+';\nconst rates='+JSON.stringify(rates))
+function blogOrder(items){
+ const groups=new Map()
+ for(const a of items){
+   if(!groups.has(a.topic))groups.set(a.topic,[])
+   groups.get(a.topic).push(a)
+ }
+ const result=[]
+ while(result.length<items.length){
+   for(const group of groups.values())if(group.length)result.push(group.shift())
+ }
+ return result
+}
+function relevance(a,b){return Number(b.topic===a.topic)+(current?(a.text.includes(']('+b.id+')')?5:0)+(b.service===a.service?2:0):0)}
+}

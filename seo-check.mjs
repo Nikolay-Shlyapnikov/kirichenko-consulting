@@ -22,12 +22,24 @@ for(const id of Object.keys(pages)){
  assert(graph.some(item=>item['@id']===url+'#page'),id)
  assert(html.includes('property="og:url" content="'+url+'"'),id)
  const image=new URL(html.match(/property="og:image" content="([^"]+)"/)[1])
- assert(existsSync(image.pathname.split('/').slice(-2).join('/')),image.href)
+ assert(existsSync('assets/'+image.pathname.split('/assets/')[1]),image.href)
  if(id!=='index')assert.equal(graph.find(item=>item['@type']==='BreadcrumbList').itemListElement.at(-1).item,url)
  if(guidance[id])assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
- if(html.includes('<article ' )&&html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
+ if(html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
 }
-const scans=[...read('b5/company.html').matchAll(/(?:href|src)="..\/(assets\/certificates\/[^"]+.webp)"/g)]
+const blog=read('b5/blog.html')
+const slugs=[...blog.matchAll(/href="([a-z0-9-]+)\.html" data-topic/g)].map(m=>m[1])
+assert.equal(new Set(slugs).size,30)
+const photos=new Set()
+for(const slug of slugs){
+ const article=read('b5/'+slug+'.html')
+ assert(article.includes('id="sources"')&&article.includes('"BlogPosting"'),slug)
+ assert(!article.includes('undefined')&&!article.includes(']('),slug)
+ for(const [,anchor] of article.matchAll(/href="#(part[0-9]+)"/g))assert(article.includes('id="'+anchor+'"'),slug)
+ photos.add(article.match(/<article>.*?<img src="([^"]+)/s)[1])
+}
+assert.equal(photos.size,30)
+const scans=[...read('b5/company.html').matchAll(/(?:href|src)="\.\.\/(assets\/certificates\/[^"]+\.webp)"/g)]
 assert.equal(new Set(scans.map(m=>m[1])).size,20)
 for(const [,file] of scans)assert(existsSync(file),file)
 assert.equal((read('b5/reviews.html').match(/<article>/g)||[]).length,4)

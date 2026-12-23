@@ -243,3 +243,9 @@ body:has(#viewer[open]){overflow:hidden}
 
 
 }
+
+.b5 .reader img[src*="/guides/"],.b5 .posts img[src*="/guides/"]{height:auto;aspect-ratio:2}
+.b5 .posts img{aspect-ratio:2;height:auto}
+.b5 .reader .toc{max-height:calc(100vh - 60px);overflow:auto}
+.b5 .reader :is(h1,h2,p,li,blockquote),.b5 .posts h3{overflow-wrap:anywhere}
+.b5 .reader .scroll{overscroll-behavior-x:contain}

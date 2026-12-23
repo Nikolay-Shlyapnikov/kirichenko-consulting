@@ -12,12 +12,15 @@ const company={'@type':'Organization','@id':site+'#company',name:brand,legalName
 const publisher={'@id':company['@id']}
 const website={'@type':'WebSite','@id':site+'#site',name:brand,url:site,inLanguage:'ru',publisher}
 
-function head(id,{names,trail,post,published},title,description){
+function head(id,{names,trail,post,published,ordered},title,description){
  const url=absolute(id)
  const photo=post?.photo||'2'
  const image=site+'assets/'+photo+'.webp'
  const page={'@type':types[id]||'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'ru',isPartOf:{'@id':website['@id']}}
  const graph=[company,website,page]
+ if(id==='blog'){
+   page.mainEntity={'@type':'ItemList',numberOfItems:ordered.length,itemListElement:ordered.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,url:absolute(a.id)}))}
+ }
  if(trail.length){
    page.breadcrumb={'@id':url+'#trail'}
    graph.push({'@type':'BreadcrumbList',...page.breadcrumb,itemListElement:trail.map((key,i)=>({'@type':'ListItem',position:i+1,name:names[key],item:absolute(key)}))})
@@ -25,7 +28,7 @@ function head(id,{names,trail,post,published},title,description){
  if(post){
    const date=post.published||published
    page.mainEntity={'@id':url+'#post'}
-   graph.push({'@type':'BlogPosting',...page.mainEntity,mainEntityOfPage:{'@id':page['@id']},headline:post.title,articleSection:post.topic,description,image,datePublished:date,dateModified:date,publisher,inLanguage:'ru'})
+   graph.push({'@type':'BlogPosting',...page.mainEntity,mainEntityOfPage:{'@id':page['@id']},headline:post.title,articleSection:post.topic,description,image,datePublished:date,dateModified:post.updated||date,citation:post.sources.map(([,link])=>link),publisher,inLanguage:'ru'})
  }else if(guidance[id]){
    page.mainEntity={'@id':url+'#service'}
    graph.push({'@type':'Service',...page.mainEntity,name:names[id],serviceType:pages[id][0],description,url,provider:publisher})
@@ -55,7 +58,7 @@ function serviceSection(id,names){
 export function optimize(id,html,data){
  const [topic,description=data.post?.desc,heading=topic]=pages[id]
  if(!description)throw Error('Missing description: '+id)
- const title=topic+' | '+brand
+ const title=data.post&&topic.length>54?topic:topic+' | '+brand
  const {trail,names,post}=data
  // Preserve the approved hero and the full editorial titles.
  if(id!=='index'&&!post)html=html.replace(/<h1>.*?<\/h1>/,()=>'<h1>'+heading+'</h1>')

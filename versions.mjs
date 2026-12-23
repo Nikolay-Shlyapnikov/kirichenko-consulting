@@ -35,6 +35,7 @@ function home(version,x){
 }
 export function generate(id,html,shared){
  for(const version of versions){
+   if(shared.current!==(version==='b5'))continue
    const landing=id==='index'
    let out=html.replaceAll('kirichenko-consulting/b2/','kirichenko-consulting/'+version+'/')
      .replace('href="site.css"','href="../b2/site.css"><link rel="stylesheet" href="../versions.css"')
@@ -47,7 +48,7 @@ export function generate(id,html,shared){
      const extra=out.match(/<section class="wrap (?:credentials|history|checklist|advice)"[^>]*>[\s\S]*?<\/section>/g)||[]
      const texts=[shared.post?.text||'',out.match(/<h1>(.*?)<\/h1>/)[1],...extra].join(' ')
      shared.search[id]=[shared.names[id],out.match(/<meta name="description" content="([^"]+)"/)[1],texts.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()]
-     out=out.replace('../b2/search.js','../b5-search.js')
+     out=out.replace('../b2/search.js','../b5-search.js?v=30')
    }
    if(version==='b5' && landing){
      const root=out.replaceAll('href="../"','href="./"')
