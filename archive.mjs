@@ -46,7 +46,7 @@ export function populate(id,html,{trust}){
  html=html.replace('<a href="company.html#docs">','<a href="company.html#accreditations">Аккредитации СРО</a><a href="company.html#docs">')
  if(id==='index')html=html.replace(trust,trustBlock)
  if(id==='company')html=html.replace('<section class="wrap" id="docs">',registry+'<section class="wrap" id="docs">').replace('Нужен пример работы в вашем регионе? Укажите вид договора и задачу. Уточним, какими рекомендациями можно поделиться с согласия клиентов.','Прочитайте отзывы о сопровождении проектов или запросите рекомендации по вашему направлению.').replace('Запросить рекомендации →','Отзывы и рекомендации →')
- if(id==='reviews')html=html.replace(/Публичных отзывов[^<]+/,'Как подрядчики готовились к вступлению в СРО и отборам ФКР. Ниже можно запросить рекомендации по своему региону или оставить отзыв.').replace('<section class="wrap columns">',history+'<section id="recommendations" class="wrap columns">')
+ if(id==='reviews')html=html.replace('<h2>Оставить отзыв</h2>','<h2>Оставить отзыв о «Кириченко Консалтинг»</h2>').replace(/Публичных отзывов[^<]+/,'Здесь можно запросить рекомендации по вашему региону или оставить отзыв о работе с «Кириченко Консалтинг».').replace('<section class="wrap columns">',history+'<section id="recommendations" class="wrap columns">')
  if(checks[id]){
    const [heading,...steps]=checks[id]
    const section=`<section class="wrap checklist"><div class="tag">Перед консультацией</div><h2>${heading}</h2><ol>${steps.map(([title,text])=>`<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>`
