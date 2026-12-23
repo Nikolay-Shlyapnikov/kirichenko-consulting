@@ -27,7 +27,9 @@ for(const id of Object.keys(pages)){
  if(guidance[id])assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
  if(html.includes('<article ' )&&html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
 }
-assert.equal((read('b5/company.html').match(/Открыть скан/g)||[]).length,10)
+const scans=[...read('b5/company.html').matchAll(/(?:href|src)="..\/(assets\/certificates\/[^"]+.webp)"/g)]
+assert.equal(new Set(scans.map(m=>m[1])).size,20)
+for(const [,file] of scans)assert(existsSync(file),file)
 assert.equal((read('b5/reviews.html').match(/<article>/g)||[]).length,4)
 assert(home.includes('b5/company.html#accreditations'))
 console.log('Проверено страниц:',Object.keys(pages).length)

@@ -14,24 +14,16 @@ const certificates = [
  ]],
  ['Проектирование', [[9,'Объединение градостроительного проектирования']]]
 ]
-const scans={
-  "0": "https://static.tildacdn.com/tild3862-6239-4236-a238-666332643166/1.jpg",
-  "3": "https://static.tildacdn.com/tild6263-3139-4231-b439-366530613238/4.jpg",
-  "4": "https://static.tildacdn.com/tild3365-6163-4837-b637-363263383739/5.jpg",
-  "7": "https://static.tildacdn.com/tild3336-6333-4338-b431-623833386537/8.jpg",
-  "8": "https://static.tildacdn.com/tild6566-3561-4335-a165-383833613537/9.jpg",
-  "9": "https://static.tildacdn.com/tild6236-6438-4931-b962-653663323737/10.jpg",
-  "12": "https://static.tildacdn.com/tild3533-6261-4065-b130-663034656437/13.jpg",
-  "15": "https://static.tildacdn.com/tild6137-3632-4433-b431-643130616430/16.jpg",
-  "16": "https://static.tildacdn.com/tild3639-3666-4262-b833-366263656630/17.jpg",
-  "19": "https://static.tildacdn.com/tild6365-6632-4632-b035-373765316338/20.jpg"
-}
 const registry=`<section class="wrap credentials" id="accreditations">
 <div class="tag">Архив документов</div><h2>Аккредитации при СРО</h2>
-<p>Эти 10 свидетельств выданы Эдуарду Кириченко как индивидуальному предпринимателю. В архиве собраны документы о его работе с саморегулируемыми организациями. Реквизиты ООО «Кириченко Консалтинг» приведены <a href="#docs">отдельно</a>.</p>
-<p>Выберите направление, чтобы открыть скан свидетельства из <a href="https://k-groupmsk.ru/akkreditatsii">архива K-GROUP</a>.</p>
-${certificates.map(([section,items])=>`<details><summary>${section}<span>${items.length}</span></summary><ul>${items.map(([id,name])=>`<li><a href="${scans[id]}" target="_blank" rel="noopener noreferrer"><span>${name}</span><small>Открыть скан ↗</small></a></li>`).join('')}</ul></details>`).join('')}
-</section>`
+<p>Свидетельства выданы Эдуарду Кириченко как индивидуальному предпринимателю. <a href="#docs">Реквизиты ООО «Кириченко Консалтинг»</a> приведены отдельно.</p>
+<p>Нажмите на документ для увеличения. В копиях скрыты адрес и личные идентификаторы.</p>
+${certificates.map(([section,items])=>`<div class="cert-group"><h3>${section}</h3><div class="cert-grid">${items.map(([id,name])=>`<a href="../assets/certificates/${id}.webp" aria-haspopup="dialog"><img loading="lazy" width="360" height="509" src="../assets/certificates/${id}-sm.webp" alt=""><span>${name}</span></a>`).join('')}</div></div>`).join('')}
+<dialog id="viewer" aria-labelledby="scan-title">
+<div class="scan-tools"><button aria-label="Предыдущий документ">←</button><span aria-live="polite"></span><button aria-label="Следующий документ">→</button><button aria-pressed="false">Увеличить</button><button class="close" aria-label="Закрыть">×</button></div>
+<div class="scan-body"><img alt="Свидетельство об аккредитации"></div><div id="scan-title"></div></dialog>
+<script defer src="../gallery.js"></script></section>`
+
 
 const feedback=[
  ['Алексей Лосев','22 января 2022','Вступление в СРО','Компания планировала собрать документы самостоятельно. Когда стало ясно, сколько времени это займёт, обратилась за сопровождением. По словам автора, оформить членство удалось в сжатые сроки.','builders','СРО строителей'],
