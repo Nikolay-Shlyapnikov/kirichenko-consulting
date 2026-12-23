@@ -72,6 +72,36 @@ function serviceSection(id,names){
  <ul>${links.map(key=>`<li><a href="${key}.html">${names[key]}</a></li>`).join('')}</ul></section>`
 }
 
+const directorVideo=`<section class="wrap fkr-intro" id="video">
+ <div><div class="tag">Видео · 3 мин 26 сек</div>
+ <h2>Как попасть в реестр подрядчиков ФКР</h2>
+ <p>Эдуард Кириченко, генеральный директор «Кириченко Консалтинг», объясняет, какой опыт нужен подрядчику, как подтвердить выполненные работы и почему комиссия может отклонить заявку.</p>
+ <a href="#otbory">Посмотреть график отборов ↓</a></div>
+ <div class="director-video">
+ <div class="movie">
+  <video controls playsinline preload="none" width="1920" height="1080" poster="../assets/fkr-poster.jpg" aria-label="Как попасть в реестр подрядчиков ФКР. Эдуард Кириченко">
+   <source src="../assets/company.mp4" type="video/mp4">
+   <a href="../assets/company.mp4">Открыть видео</a>
+  </video>
+  <button type="button" hidden aria-label="Смотреть видео об отборе ФКР, 3 минуты 26 секунд"></button>
+ </div>
+ </div>
+</section>
+<script>
+(()=>{
+ const frame=document.querySelector('.director-video .movie')
+ const video=frame.querySelector('video')
+ const start=frame.querySelector('button')
+ video.controls=false
+ start.hidden=false
+ start.onclick=()=>{
+   start.hidden=true
+   video.controls=true
+   video.focus()
+   video.play().catch(()=>{if(video.error)location.href=video.querySelector('source').src})
+ }
+})()
+</script>`
 export function optimize(id,html,data){
  const [topic,description=data.post?.desc,heading=topic]=pages[id]
  if(!description)throw Error('Missing description: '+id)
@@ -86,7 +116,8 @@ export function optimize(id,html,data){
  if(guidance[id]){
    const guide=guides.get(id)
    const page=landing(id,data)
-   if(id==='fkr')html=html.replace('</head>',`<link rel="stylesheet" href="${asset('fkr.css')}"><script defer src="${asset('fkr.js')}"></script></head>`)
+   if(id==='fkr')html=html.replace('</head>',`<link rel="stylesheet" href="${asset('fkr.css')}"><link rel="stylesheet" href="${asset('director-video.css')}"><script defer src="${asset('fkr.js')}"></script></head>`)
+     .replace('<section class="wrap checklist">',directorVideo+'$&')
      .replace('<section class="wrap checklist">',`<section class="wrap" id="otbory">
        <div class="tag">Капитальный ремонт · 615-ПП</div>
        <h2>График предварительных отборов</h2>

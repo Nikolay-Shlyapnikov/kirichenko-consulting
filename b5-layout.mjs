@@ -22,43 +22,18 @@ ${[['ИНН','9729068959'],['КПП','770301001'],['ОГРН','1177746313810'],[
 <a href="https://egrul.nalog.ru/">Проверить ИНН в ЕГРЮЛ</a>
 <a href="https://kirichenko-consulting.ru/rekvizity/">Полные реквизиты</a>
 <a href="https://kirichenko-consulting.ru/oferta/">Условия оказания услуг</a></div></div></section>`
-const directorVideo=`<figure class="director-video">
- <div class="movie">
-  <video controls playsinline preload="none" width="1920" height="1080" poster="../assets/eduard-company.webp" aria-label="Как попасть в реестр подрядчиков ФКР. Эдуард Кириченко">
-   <source src="../assets/company.mp4" type="video/mp4">
-   <a href="../assets/company.mp4">Открыть видео</a>
-  </video>
-  <button type="button" hidden aria-label="Смотреть видео об отборе ФКР, 3 минуты 26 секунд"><span>3:26</span></button>
- </div>
- <figcaption>Как попасть в реестр подрядчиков ФКР<br><a href="fkr.html">Условия участия и график отборов →</a></figcaption>
-</figure>
-<script>
-(()=>{
- const frame=document.querySelector('.director-video .movie')
- const video=frame.querySelector('video')
- const start=frame.querySelector('button')
- video.controls=false
- start.hidden=false
- start.onclick=()=>{
-   start.hidden=true
-   video.controls=true
-   video.focus()
-   video.play().catch(()=>{if(video.error)location.href=video.querySelector('source').src})
- }
-})()
-</script>`
 function profile(id){
  return `<section class="profile" id="profile"><div class="wrap"><div><div class="tag">О компании</div><h2>Кириченко Консалтинг</h2>
  <p>С 2017 года помогаем строительным компаниям, проектировщикам и изыскателям готовиться к контрактам. Работаем дистанционно по всей России.</p>
  <p>За вашу задачу отвечает один специалист. При необходимости он подключает коллег по лицензированию, СРО или закупкам.</p>
  <p class="director">Генеральный директор<strong>Эдуард Кириченко</strong></p>
  ${id==='company'?'<a href="#docs">Документы и реквизиты →</a>':'<a href="company.html">О компании и документах →</a>'}</div>
- ${id==='index'?directorVideo:'<img loading="lazy" src="../assets/inspection.webp" alt="Осмотр строительной площадки">'}</div></section>`
+ ${id==='index'?'<img loading="lazy" src="../assets/eduard-company.webp" width="1533" height="1026" style="align-self:center;height:auto;max-height:none;aspect-ratio:auto" alt="Эдуард Кириченко">':'<img loading="lazy" src="../assets/inspection.webp" alt="Осмотр строительной площадки">'}</div></section>`
 }
 export function refine(id,html,{team,steps,docs,examples,reasons,logo}){
  const teamOnly=team.replace('<a href="company.html">О команде и документах →</a>','')
  return html.replace('edition b5','edition b4 b5')
- .replace('</head>','<link rel="stylesheet" href="../b5.css">'+(id==='index'?'<link rel="stylesheet" href="../director-video.css?v=2">':'')+'</head>')
+ .replace('</head>','<link rel="stylesheet" href="../b5.css"></head>')
  .replaceAll(logo,'<a class="brand" href="../"><img src="../assets/wordmark.svg?v=montserrat" width="320" height="79" alt="Кириченко Консалтинг"></a>')
  .replace('<a href="../index.html">← Варианты дизайна</a>','<a href="https://kirichenko-consulting.ru/soglasie/">Обработка данных</a><a href="https://kirichenko-consulting.ru/cookie/">Файлы cookie</a>')
  .replaceAll('href="index.html"','href="../"')

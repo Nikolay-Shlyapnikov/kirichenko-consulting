@@ -70,7 +70,7 @@ export function landing(id,{names,ordered,prose}){
     for(const n of numbers.split(','))chapters.push(format(...extract(slug,n)))
   }
   const links=refs?refs.split(' ').map(k=>sources[k]):[['Государственный портал ОАЭ. Ведение бизнеса','https://u.ae/en/information-and-services/business']]
-  const navigation=[...(id==='fkr'?[['otbory','График отборов']]:[]),['example','Пример'],['requirements','Требования'],['package','Документы'],['plan','Этапы'],['budget','Стоимость'],['faq','Вопросы'],['enquiry','Консультация']]
+  const navigation=[...(id==='fkr'?[['video','Видео'],['otbory','График отборов']]:[]),['example','Пример'],['requirements','Требования'],['package','Документы'],['plan','Этапы'],['budget','Стоимость'],['faq','Вопросы'],['enquiry','Консультация']]
   const menu=`<div class="wrap service-links" role="navigation" aria-label="На странице">${navigation.map(([key,label])=>`<a href="#${key}">${label}</a>`).join('')}</div>`
   const example=`<section class="wrap service-example" id="example"><div><div class="tag">Пример задачи</div><h2>${title}</h2></div>
     <div><p>${scenario}</p><h3>Как разберём ситуацию</h3><p>${decision}</p></div></section>`

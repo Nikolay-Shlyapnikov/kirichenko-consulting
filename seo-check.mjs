@@ -5,6 +5,9 @@ import {pages,guidance} from './semantics.mjs'
 const read=file=>readFileSync(file,'utf8')
 const seen=new Set()
 const home=read('index.html')
+for(const page of [home,read('b5/index.html')]){
+ assert(page.includes('assets/eduard-company.webp')&&!page.includes('<video')&&!page.includes('director-video.css'))
+}
 assert.equal(readdirSync('b5').filter(f=>f.endsWith('.html')).length,Object.keys(pages).length)
 for(const id of Object.keys(pages)){
  const html=read('b5/'+id+'.html')
@@ -39,6 +42,7 @@ for(const id of Object.keys(pages)){
    assert(!main.includes(']('),id+' markdown')
    for(const [,file] of main.matchAll(/href="([a-z0-9-]+\.html)"/g))assert(existsSync('b5/'+file),id+' '+file)
    if(id==='fkr')assert(main.includes('id="otbory"')&&html.includes('../fkr.js?v=')&&main.includes('class="periods"'))
+   if(id==='fkr')for(const file of ['company.mp4','fkr-poster.jpg'])assert(main.includes('../assets/'+file)&&existsSync('assets/'+file))
  }
  if(html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
 }
