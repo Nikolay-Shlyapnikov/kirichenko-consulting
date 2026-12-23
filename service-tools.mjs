@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs'
-import {certificates,feedback} from './archive.mjs'
+import {certificates,feedback,avatar} from './archive.mjs'
 
 const content=new Map(readFileSync(new URL('./editorial/service-tools.md',import.meta.url),'utf8').trim().split(/^# /m).slice(1).map(block=>{
   const [id,meta,title,...lines]=block.trim().split(/\r?\n/)
@@ -92,7 +92,7 @@ export function serviceTools(id,html,page){
  <h3>Аккредитации при СРО</h3><p>Свидетельства выданы Эдуарду Кириченко как индивидуальному предпринимателю. В архиве есть документы объединений Татарстана, Екатеринбурга и Нижнего Новгорода.</p>
  <div class="papers">${certificates.map(([section,[[n,name]]])=>`<a href="../assets/certificates/${n}.webp"><img loading="lazy" src="../assets/certificates/${n}-sm.webp" alt="${name}">${section} ↗</a>`).join('')}</div>
  <a href="company.html#accreditations">Все свидетельства →</a>
- <h3>Другие задачи клиентов компании</h3>${feedback.filter(r=>!page.proof.includes(r[0])).slice(0,2).map(([name,date,t,quote])=>`<details><summary>${t} · ${name}</summary><p>${quote}</p><small>${date}</small></details>`).join('')}</section>`
+ <h3>Другие задачи клиентов компании</h3>${feedback.filter(r=>!page.proof.includes(r[0])).slice(0,2).map(([name,date,t,quote])=>`<details><summary><span class="review-name">${avatar(name)}<span>${t} · ${name}</span></span></summary><p>${quote}</p><small>${date}</small></details>`).join('')}</section>`
  page.proof+=trust
  page.questions+=faq.map(([q,a])=>`<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')
  page.menu=page.menu.replace('aria-label="На странице">',`$&<a href="#prepare">${action}</a><a href="#blank">Шаблон документа</a>`)

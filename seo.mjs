@@ -108,6 +108,7 @@ const directorVideo=`<section class="wrap fkr-intro" id="video">
 })()
 </script>`
 export function optimize(id,html,data){
+ if(id==='reviews'||guidance[id])html=html.replace('</head>',`<link rel="stylesheet" href="${asset('review-avatars.css')}"></head>`)
  if(id==='director')html=html.replace('</head>',`<link rel="stylesheet" href="${asset('director.css')}"></head>`)
  html=html.replace('<a href="company.html">Компания и команда</a>','$&<a href="director.html">О директоре</a>')
    .replace(/(<footer>[\s\S]*?<a href="company.html">О компании<\/a>)/,'$1<a href="director.html">О директоре</a>')

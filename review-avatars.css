@@ -1,0 +1,9 @@
+.b5 .review-name{display:inline-flex;align-items:center;gap:12px;vertical-align:middle;max-width:100%}
+.b5 .feedback article>div{align-items:center}
+.b5 .review-avatar{display:inline-block;flex:none;width:46px;height:46px;border-radius:50%;background:url("assets/review-avatars.webp") 0 0/200% 200% no-repeat;box-shadow:0 0 0 2px white,0 0 0 3px #d9b677}
+.b5 .avatar-1{background-position:100% 0}
+.b5 .avatar-2{background-position:0 100%}
+.b5 .avatar-3{background-position:100% 100%}
+.b5 summary .review-name{max-width:calc(100% - 28px)}
+.b5 summary .review-avatar{width:36px;height:36px}
+@media(max-width:540px){.b5 .review-avatar{width:40px;height:40px}}

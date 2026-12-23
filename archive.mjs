@@ -31,9 +31,13 @@ export const feedback=[
  ['Рашид М.','29 марта 2021','Подготовка к тендеру','Обратились в «Кириченко Консалтинг» в марте 2021 года по регистрации ФКР и СРО под ключ. Менеджер Александр помог нам разобраться с документацией и оформить в срок всё необходимое для подачи на тендер. Сработано на 10 из 10. Ездили в офис к ребятам, нас угостили кофе. Очень всё прилично.','tender','Тендерное сопровождение'],
  ['Partner Y.','3 сентября 2020','Подбор специалистов','Обращались в компанию «Кириченко Консалтинг», оценили качество сотрудничества за счёт оперативного взаимодействия. Подобрали специалистов, вовремя сделали расширение по выписке СРО. Наш специалист Елена всё сделала как надо. Оперативные ребята! Будем обращаться и рекомендовать снова!','nrs','Специалисты НРС']
 ]
+export function avatar(author){
+ const index=feedback.findIndex(([name])=>name===author)
+ return `<span aria-hidden="true" class="review-avatar avatar-${index}"></span>`
+}
 const history=`<section class="wrap history" id="archive"><div class="tag">Из практики Эдуарда Кириченко</div>
 <h2>Отзывы о сопровождении проектов</h2>
-<div class="feedback">${feedback.map(([author,date,topic,story,slug,label])=>`<article><div><strong>${author}</strong><small>${date}</small></div><h3>${topic}</h3><p>«${story.replaceAll("«","„").replaceAll("»","“")}»</p><a href="${slug}.html">${label} →</a></article>`).join('')}</div>
+<div class="feedback">${feedback.map(([author,date,topic,story,slug,label])=>`<article><div><strong class="review-name">${avatar(author)}${author}</strong><small>${date}</small></div><h3>${topic}</h3><p>«${story.replaceAll("«","„").replaceAll("»","“")}»</p><a href="${slug}.html">${label} →</a></article>`).join('')}</div>
 </section>`
 
 const trustBlock=`<section class="tint"><div class="wrap columns proof">

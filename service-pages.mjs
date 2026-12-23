@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs'
-import {feedback} from './archive.mjs'
+import {feedback,avatar} from './archive.mjs'
 import {sources} from './editorial/sources.mjs'
 import {plans} from './editorial/service-plans.mjs'
 
@@ -94,7 +94,7 @@ export function landing(id,{names,ordered,prose}){
   </section>`
   const review=feedback[reviewByRoute[route]]
   const proof=review?`<div class="service-review"><div class="wrap"><div><div class="tag">Отзыв о компании</div><h2>${review[2]}</h2><a href="reviews.html">Все отзывы →</a></div>
-    <figure><blockquote>«${review[3].replaceAll('«','„').replaceAll('»','“')}»</blockquote><figcaption>${review[0]} · ${review[1]}</figcaption></figure></div></div>`:
+    <figure><blockquote>«${review[3].replaceAll('«','„').replaceAll('»','“')}»</blockquote><figcaption class="review-name">${avatar(review[0])}<span>${review[0]} · ${review[1]}</span></figcaption></figure></div></div>`:
     `<div class="service-review"><div class="wrap"><div><div class="tag">Результат сопровождения</div><h2>${benefits[route][0]}</h2></div><p>${benefits[route][1]}</p></div></div>`
   const contact=`<section class="service-contact" id="enquiry"><div class="wrap"><div><div class="tag">Консультация</div><h2>Обсудите задачу со специалистом</h2>
     <p>Укажите, к какой дате нужен результат и что уже готово. Если есть замечания или отказ, приведите точную формулировку. В следующем окне можно дополнить запрос и отправить его через почтовую программу или скопировать текст.</p></div>
