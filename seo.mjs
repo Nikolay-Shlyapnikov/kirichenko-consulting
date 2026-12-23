@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {landing} from './service-pages.mjs'
 import {serviceTools} from './service-tools.mjs'
+import {contacts} from './contact-blocks.mjs'
 const asset=file=>'../'+file+'?v='+createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)
 
 const site='https://nikolay-shlyapnikov.github.io/kirichenko-consulting/'
@@ -149,6 +150,7 @@ export function optimize(id,html,data){
  }
  if(id==='index')html=html.replace('Направления работы','Услуги для строительных компаний')
  if(id==='cost')html=html.replace('<div class="table">','<div class="table" role="table" aria-label="Стоимость услуг и взносов">').replace(/<div>(<a [^<]+<\/a>)<span>([^<]+)<\/span><strong>([^<]+)<\/strong><\/div>/g,'<div role="row"><b role="rowheader">$1</b><span role="cell">$2</span><strong role="cell">$3</strong></div>')
+ html=contacts(html,id,guidance[id],post).replace('</head>',`<link rel="stylesheet" href="${asset('contact-blocks.css')}"><script defer src="${asset('contact-blocks.js')}"></script></head>`)
  return html.replace(/<section class="([^"]*deliverables[^"]*)"/,'<section id="deliverables" class="$1"').replace(/<script type="application\/ld\+json">.*?<\/script>/,'')
   .replace(/<title>.*?<meta name="robots"[^>]*>/,()=>head(id,data,title,description))
   .replace('href="../b5.css"',`href="../b5.css?v=${stylesheet}"`)

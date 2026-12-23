@@ -1,0 +1,47 @@
+.b5 header .bar>.phone,.b5 footer .phone,.b5 #request .phone,.b5 main .row .phone,.b5 .list .phone{font-weight:700;font-size:clamp(20px,1.65vw,24px)}
+.b5 .reach-panel,.b5 .contact-row{box-sizing:border-box;display:grid;align-items:center;gap:24px 4%;margin:32px auto;padding:clamp(22px,3vw,42px);border-radius:8px;overflow-wrap:anywhere}
+.b5 .reach-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);background:#102941;color:white;border-left:5px solid var(--gold)}
+.b5 .reach-panel strong,.b5 .contact-row strong{display:block;font-size:clamp(20px,1.8vw,26px);line-height:1.28}
+.b5 .reach-panel a{display:block;color:#f2ce90;font-size:16px;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+.b5 .reach-panel .guide-link{margin-top:20px;line-height:1.5}
+.b5 .reach-panel .phone,.b5 .contact-row .phone,.b5 .article-call .phone{font-size:clamp(21px,2vw,29px);font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.b5 .reach-panel .phone{color:white;margin:14px 0 6px}
+.b5 .call-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;min-width:0}
+.b5 .call-form :is(label,small,button){margin:0}
+.b5 .call-form input{height:52px;min-width:0;font:inherit;font-size:17px;margin-top:8px}
+.b5 .call-form .btn{min-height:52px;padding:12px 16px;font-size:15px}
+.b5 .call-form small{grid-column:1/-1;color:#d4dfeb;font-size:14px;line-height:1.5}
+.b5 .contact-row,.b5 .article-call{background:#faf5eb;border-left:4px solid var(--gold);color:var(--ink)}
+.b5 .contact-row{grid-template-columns:minmax(0,1fr) auto auto}
+.b5 .article-call{margin:32px 0;padding:22px;border-radius:4px}
+.b5 .article-call .phone{margin:8px 0;color:var(--ink)}
+.b5 .article-call button{color:var(--brown);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.fkr-ribbon{display:flex;align-items:stretch;background:var(--gold);color:var(--ink);font-weight:650;font-size:clamp(17px,1.5vw,22px)}
+.b5 .fkr-ribbon a{display:block;flex:1;min-width:0;overflow:hidden;color:inherit;text-decoration:none}
+.fkr-ribbon span{display:flex;width:max-content;animation:fkr-scroll 54s linear infinite}
+.fkr-ribbon b{display:block;min-width:100vw;text-align:center;padding:18px 26px;white-space:pre;font-weight:inherit}
+.fkr-ribbon button{flex:none;width:56px;font-size:20px;border-left:1px solid #10294144;color:inherit}
+.fkr-ribbon.paused span,.fkr-ribbon a:focus-visible span,.fkr-ribbon a:hover span{animation-play-state:paused}
+@keyframes fkr-scroll{to{transform:translateX(-66.6666667%)}}
+@media(prefers-reduced-motion:reduce){
+ .fkr-ribbon span{animation:none;width:auto}
+ .fkr-ribbon b{white-space:normal;min-width:0}
+ .fkr-ribbon b+b,.fkr-ribbon button{display:none}
+}
+@media(max-width:1100px){
+ .b5 .call-form{grid-template-columns:minmax(0,1fr)}
+ .b5 header .bar>.phone{font-size:19px}
+ .b5 header .bar .location{display:none}
+}
+@media(max-width:900px){
+ .b5 .contact-row,.b5 .reach-panel{grid-template-columns:minmax(0,1fr);gap:18px}
+ .b5 .contact-row .btn{justify-self:start}
+}
+@media(max-width:580px){
+ .b5 header .bar>.phone{font-size:clamp(14px,4.2vw,19px);letter-spacing:-.04em}
+ .b5 header .brand img{width:clamp(102px,33vw,164px)}
+ .b5 .reach-panel,.b5 .contact-row,.b5 .article-call{padding:18px 15px}
+ .b5 .contact-row .btn{justify-self:stretch}
+ .b5 .call-form .btn{padding-inline:6px}
+ .b5 .fkr-ribbon button{width:44px}
+}
