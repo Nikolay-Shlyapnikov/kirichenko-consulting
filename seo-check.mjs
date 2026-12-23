@@ -27,11 +27,15 @@ for(const id of Object.keys(pages)){
  if(guidance[id]){
    assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
    const main=html.split('<main')[1].split('</main>')[0]
-   for(const anchor of ['example','requirements','package','plan','budget','faq','enquiry']){
+   for(const anchor of ['prepare','estimate-service','blank','example','requirements','package','plan','budget','faq','enquiry']){
      assert(main.includes('href="#'+anchor+'"')&&main.split('id="'+anchor+'"').length===2,id+' '+anchor)
    }
    const questions=main.split('id="faq"')[1].split('</section>')[0].match(/<summary>[^<]+/g)||[]
-   assert(new Set(questions).size>=8,id+' FAQ')
+   assert(new Set(questions).size>=(id==='fkr'?18:10),id+' FAQ')
+   assert(main.includes('download="'+id+'.txt"')&&main.includes('data-kind="'+id+'"'),id+' tool')
+   assert(main.includes('../assets/eduard.png')&&existsSync('assets/eduard.png'),id+' portrait')
+   const cover=main.match(/url\('\.\.\/(assets\/[a-z0-9/-]+\.webp)'\)/)
+   assert(cover&&existsSync(cover[1]),id+' cover')
    assert(!main.includes(']('),id+' markdown')
    for(const [,file] of main.matchAll(/href="([a-z0-9-]+\.html)"/g))assert(existsSync('b5/'+file),id+' '+file)
    if(id==='fkr')assert(main.includes('id="otbory"')&&html.includes('../fkr.js?v=')&&main.includes('class="periods"'))

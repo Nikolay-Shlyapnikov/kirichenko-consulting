@@ -2,6 +2,7 @@ import {pages,guidance} from './semantics.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {landing} from './service-pages.mjs'
+import {serviceTools} from './service-tools.mjs'
 const asset=file=>'../'+file+'?v='+createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)
 
 const site='https://nikolay-shlyapnikov.github.io/kirichenko-consulting/'
@@ -93,6 +94,8 @@ export function optimize(id,html,data){
        <div class="selection" hidden>
          <label>Регион<select><option value="">Все регионы</option></select></label>
          <label>Вид работ<select><option value="">Все работы</option></select></label>
+         <label>Номер извещения<input type="search" placeholder="Номер или его часть"></label>
+         <label>По сроку подачи<select><option>Ближайшие</option><option>Поздние</option></select></label>
          <button type="button">Сбросить</button>
        </div>
        <div class="periods" role="group" aria-label="Срок подачи" hidden></div>
@@ -102,7 +105,7 @@ export function optimize(id,html,data){
        <div class="board-actions"><button class="more" hidden>Показать ещё</button>
        <button class="btn" data-open="Аккредитация ФКР">Обсудить участие <b>→</b></button></div>
      </section>$&`)
-   html=html.replace('</head>',`<link rel="stylesheet" href="${asset('service-guide.css')}"></head>`)
+   html=serviceTools(id,html,page).replace('</head>',`<link rel="stylesheet" href="${asset('service-guide.css')}"><link rel="stylesheet" href="${asset('service-tools.css')}"><script defer src="${asset('service-tools.js')}"></script></head>`)
      .replace('<section class="tint">',page.menu+'$&')
      .replace('<section class="wrap checklist">',()=>page.example+guide.overview+page.main+'<section class="wrap checklist">')
      .replace(/<section id="faq"[\s\S]*?<\/section>/,()=>page.proof+`<section class="wrap" id="faq"><h2>Частые вопросы</h2>${guide.faq+page.questions}</section>`+serviceSection(id,names)+page.contact)

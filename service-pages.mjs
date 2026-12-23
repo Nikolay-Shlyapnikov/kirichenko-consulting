@@ -37,7 +37,7 @@ const scope=[
   'Ведём общий список задач, готовим согласованные документы и разбираем ответы по мере поступления. Вы утверждаете решения и подписываете документы. Объём представительства и границы работы фиксируем в договоре.'
 ]
 
-export function landing(id,{names,ordered,prose,team}){
+export function landing(id,{names,ordered,prose}){
   const [route,refs,sections,faq]=plans[id]
   const [title,scenario,decision,cost,timing,...lines]=cases.get(id)
   const [process,...steps]=routes.get(route)
@@ -96,10 +96,9 @@ export function landing(id,{names,ordered,prose,team}){
   const proof=review?`<div class="service-review"><div class="wrap"><div><div class="tag">Отзыв о компании</div><h2>${review[2]}</h2><a href="reviews.html">Все отзывы →</a></div>
     <figure><blockquote>«${review[3].replaceAll('«','„').replaceAll('»','“')}»</blockquote><figcaption>${review[0]} · ${review[1]}</figcaption></figure></div></div>`:
     `<div class="service-review"><div class="wrap"><div><div class="tag">Результат сопровождения</div><h2>${benefits[route][0]}</h2></div><p>${benefits[route][1]}</p></div></div>`
-  const company=team.replace('wrap split','wrap split service-team').replace('</div></section>','<p><a href="reviews.html">Отзывы клиентов →</a></p></div></section>')
   const contact=`<section class="service-contact" id="enquiry"><div class="wrap"><div><div class="tag">Консультация</div><h2>Обсудите задачу со специалистом</h2>
     <p>Укажите, к какой дате нужен результат и что уже готово. Если есть замечания или отказ, приведите точную формулировку. В следующем окне можно дополнить запрос и отправить его через почтовую программу или скопировать текст.</p></div>
     <form class="consult"><label for="topic">Что хотите обсудить?</label><select id="topic">${modes.map((m,i)=>`<option value="${name}. ${categories[i]}">${categories[i]}</option>`).join('')}</select>
     <button class="btn" type="submit">Подготовить запрос →</button></form></div></section>`
-  return {menu,example,main,questions:questions.join(''),proof:proof+company,contact}
+  return {menu,example,main,questions:questions.join(''),proof,contact}
 }

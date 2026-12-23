@@ -1,0 +1,61 @@
+.service-cover{background-size:cover;background-position:center}
+.b5 .service-cover .service>div:first-child,.b5 .service-cover .service h1,.b5 .service-cover .service>div:first-child p{color:white}
+.b5 .service-cover .service ul{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;list-style:none;padding:0;margin:24px 0}
+.service-cover li{display:flex;align-items:center;gap:6px}
+.service-cover li svg{width:22px;height:22px;stroke:var(--gold)}
+.workbench [id]{scroll-margin-top:96px}
+.b5 .workbench .tool-fields fieldset{align-self:stretch}
+.b5 .service-cover .service>div .btn{display:inline-flex;vertical-align:middle;margin:6px 6px 0 0;padding:14px 18px;text-decoration:none}
+.b5 .service-cover .service>div button.btn{background:transparent;color:white;border:1px solid #ffffff80}
+.b5 .workbench,.b5 .credentials-service{overflow-wrap:anywhere;scroll-margin-top:96px}
+.b5 .workbench a,.b5 .credentials-service a{color:var(--brown);text-decoration:underline;text-underline-offset:4px}
+.work-grid,.papers,.tool-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.work-grid label,.tool-check{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.work-grid label{padding:22px;border:1px solid var(--line);border-radius:5px;font-size:15px;line-height:1.55}
+.work-grid label:has(:checked){background:#fbf6eb;border-color:#bf8b3f}
+.work-grid label:hover{border-color:var(--brown)}
+.work-grid b{display:block;font-size:18px;margin-bottom:8px;line-height:1.25}
+.b5 .workbench :is(input[type=checkbox],input[type=radio]){width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#87571e}
+.tool-panel,.tool-doc,.chief{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:4%;padding:clamp(20px,3vw,42px);background:#f1f5f8;border-radius:6px}
+.tool-fields{grid-template-columns:repeat(2,minmax(0,1fr));font-size:15px;align-items:end}
+.tool-fields label:not(.tool-check){display:grid;gap:6px}
+.tool-fields :is(input[type=date],input[type=number],select),#otbory .selection input{box-sizing:border-box;font:inherit;font-size:16px;background:white;color:var(--ink);border:1px solid #bacbd8;padding:0 10px;width:100%;min-width:0;height:46px}
+.tool-fields fieldset{margin:0;min-width:0;padding:12px;border:1px solid #c0cfda}
+.tool-fields fieldset:only-of-type,.tool-fields .tool-check,.tool-fields>label:first-child:nth-last-child(odd){grid-column:1/-1}
+.tool-fields fieldset label{margin:10px 0}
+.tool-fields legend{font-weight:bold}
+.tool-fields progress{width:100%;accent-color:#226659}
+.tool-report{background:#102941;color:white;border-radius:5px;padding:clamp(18px,2.4vw,36px)}
+.b5 .tool-report h3{color:white}
+.tool-report [role=status]{white-space:pre-line;font-size:16px;line-height:1.6;margin:18px 0}
+.b5 .tool-report .btn{white-space:normal;max-width:100%}
+.tool-help{margin:24px 0;font-size:16px;line-height:1.6}
+.tool-help table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tool-help :is(th,td){padding:10px 6px;border-bottom:1px solid var(--line)}
+.b5 :is(.workbench,.credentials-service) details{border-top:1px solid var(--line);padding:16px 0}
+.b5 :is(.workbench,.credentials-service) summary{cursor:pointer;font-weight:600}
+.tool-doc{background:#faf6ed;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.b5 .tool-doc p{margin:6px 0 0;font-size:15px}
+.chief{grid-template-columns:26% minmax(0,1fr);align-items:center;margin-bottom:36px}
+.chief img{width:100%;height:auto;border-radius:4px}
+.papers a{display:flex;align-items:center;gap:16px;font-weight:600}
+.papers img{width:32%;height:auto;box-shadow:0 4px 14px #10294122}
+.b5 .credentials-service>a+h3,.b5 .tool-help h3{margin:32px 0 15px}
+#otbory .selection input{display:block;margin-top:7px}
+#otbory .notice-end button{color:var(--ink);font-weight:600;margin-top:10px}
+#otbory .notice-end .urgent{color:#9e3f17;font-weight:bold}
+@media(min-width:1000px){#otbory .selection{grid-template-columns:1fr 1.25fr 1fr .8fr auto;gap:14px}}
+@media(max-width:999px){
+ .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tool-panel,.tool-doc,.papers{grid-template-columns:minmax(0,1fr);gap:20px}
+ .papers img{max-width:100px}
+}
+@media(max-width:680px){
+ .work-grid,.tool-fields,.chief{grid-template-columns:minmax(0,1fr);gap:12px}
+ .work-grid label{padding:15px}
+ .chief img{max-width:220px}
+ .tool-help table{font-size:13px}
+ .tool-help :is(td,th){padding:8px 2px}
+ .tool-panel{padding:14px}
+ .b5 .service-cover .service>div .btn{width:100%;justify-content:center;margin-right:0}
+}
