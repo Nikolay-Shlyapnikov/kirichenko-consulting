@@ -13,15 +13,14 @@
 .bio-priorities{background:#102941;color:white}
 .b5 main .bio-priorities h2{color:white}
 .bio-priorities ol{margin:0;padding:0;list-style:none;counter-reset:priority}
-.bio-priorities li{display:flex;gap:22px;line-height:1.55;margin:0;padding:16px 0;border-bottom:1px solid #ffffff38}
-.bio-priorities li:first-child{padding-top:0}
-.bio-priorities li:before{counter-increment:priority;content:counter(priority,decimal-leading-zero);color:var(--gold);font-weight:600}
+.b5 main .bio-priorities li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:clamp(10px,1vw,16px);color:#fff;font-size:clamp(17px,1.3vw,19px);font-weight:500;line-height:1.6;hyphens:none;margin:0;padding:16px 0;border-bottom:1px solid #ffffff38}
+.b5 main .bio-priorities li:first-child{padding-top:0}
+.bio-priorities li:before{counter-increment:priority;content:counter(priority,decimal-leading-zero);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
 .b5 main .bio-principle{border-left:5px solid var(--gold);background:#faf5eb;padding:clamp(22px,4vw,54px);margin-bottom:64px}
 .b5 main .bio-principle h2{font-size:17px;color:var(--brown);margin:0}
 .b5 main .bio-principle p{font-size:clamp(21px,2.15vw,34px);line-height:1.4;margin:16px 0 28px;color:var(--ink);font-weight:550}
 @media(max-width:850px){
  .b5 .bio-intro,.b5 .bio-row{grid-template-columns:minmax(0,1fr);gap:22px}
  .bio-intro img{max-width:560px}
- .bio-priorities li{gap:14px}
  .b5 .bio .btn{font-size:14px;padding-inline:12px;gap:6px}
 }
