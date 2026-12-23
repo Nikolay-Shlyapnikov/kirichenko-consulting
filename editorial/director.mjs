@@ -7,7 +7,8 @@ export const director=`<div class="bio">
  <a href="fkr.html#video">Смотреть видео об отборе ФКР →</a></div>
 </section>
 <div class="tint"><section class="wrap bio-row">
- <h2>Образование</h2>
+ <div class="bio-education"><h2>Образование</h2>
+ <img src="../assets/rea-plehanov.png" alt="Эмблема РЭУ имени Г. В. Плеханова" loading="lazy" width="900" height="562"></div>
  <div><p>Окончил Российский экономический университет имени Г. В. Плеханова по направлению «Управление персоналом в торговле и сфере услуг». В прошлом - профессиональный футболист, занимался футболом на высоком уровне, в том числе в структуре московского «Динамо».</p></div>
 </section></div>
 <section class="wrap bio-row">
