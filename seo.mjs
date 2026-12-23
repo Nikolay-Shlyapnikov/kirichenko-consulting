@@ -18,10 +18,14 @@ const website={'@type':'WebSite','@id':site+'#site',name:brand,url:site,inLangua
 
 function head(id,{names,trail,post,published,ordered},title,description){
  const url=absolute(id)
- const photo=post?.photo||'2'
+ const photo=id==='director'?'eduard-company':post?.photo||'2'
  const image=site+'assets/'+photo+'.webp'
  const page={'@type':types[id]||'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'ru',isPartOf:{'@id':website['@id']}}
  const graph=[company,website,page]
+ if(id==='director'){
+   page['@type']='ProfilePage'
+   page.mainEntity={'@type':'Person','@id':url+'#director',name:'Эдуард Кириченко',jobTitle:'Генеральный директор',worksFor:publisher,image,url}
+ }
  if(id==='blog'){
    page.mainEntity={'@type':'ItemList',numberOfItems:ordered.length,itemListElement:ordered.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,url:absolute(a.id)}))}
  }
@@ -104,6 +108,9 @@ const directorVideo=`<section class="wrap fkr-intro" id="video">
 })()
 </script>`
 export function optimize(id,html,data){
+ if(id==='director')html=html.replace('</head>',`<link rel="stylesheet" href="${asset('director.css')}"></head>`)
+ html=html.replace('<a href="company.html">Компания и команда</a>','$&<a href="director.html">О директоре</a>')
+   .replace(/(<footer>[\s\S]*?<a href="company.html">О компании<\/a>)/,'$1<a href="director.html">О директоре</a>')
  const [topic,description=data.post?.desc,heading=topic]=pages[id]
  if(!description)throw Error('Missing description: '+id)
  const title=data.post&&topic.length>54?topic:topic+' | '+brand

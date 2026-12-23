@@ -5,6 +5,7 @@ import {categories,services} from './services.mjs'
 import {articles as archive} from './articles.mjs'
 import {library} from '../editorial/library.mjs'
 
+import {director} from '../editorial/director.mjs'
 for(const articles of [archive,library]){
 const current=articles===library
 const ordered=current?blogOrder(articles):articles
@@ -12,6 +13,7 @@ const guideLinks={nopriz:'stazh-nrs',sro:'region-sro',fkr:'otbor-fkr',audit:'spe
 const logo=brand.replace('#top','index.html').replace('assets/','../assets/')
 const names={index:'Главная',catalog:'Услуги',cost:'Стоимость',company:'О компании',reviews:'Отзывы',blog:'Статьи',contacts:'Контакты',examples:'Примеры задач'}
 for (const [k,v] of Object.entries(services)) names[k]=v[0]
+if(current)names.director='О директоре'
 for (const a of articles) names[a.id]=a.title
 const url=id=>id+'.html'
 const link=(id,text=names[id])=>`<a href="${url(id)}">${text}</a>`
@@ -79,6 +81,7 @@ page('contacts','Контакты и реквизиты','Адрес офиса 
 const filters=topics=>`<div class="filter"><input type="search" aria-label="Поиск в разделе" placeholder="Введите название или вопрос"><select aria-label="Раздел"><option value="">Все темы</option>${topics.map(t=>`<option>${t}</option>`).join('')}</select></div><p hidden id="empty">Ничего не найдено. Попробуйте другое слово или выберите все темы.</p>`
 page('catalog','Каталог услуг для строительных компаний','СРО, специалисты, лицензии, закупки, аккредитация подрядчиков и строительные споры.',banner('Каталог услуг','Выберите направление или найдите услугу по названию.')+`<section class="wrap filtered">${filters(categories.map(c=>c[0]))}${catalog()}</section>`+faq)
 page('blog','Статьи о СРО, капремонте и специалистах НРС','Пошаговые разборы для строительных компаний с примерами смет, таблицами, инструкциями и ссылками на источники.',banner('Статьи для подрядчиков',current?'30 практических разборов для строителей, проектировщиков и изыскателей. Выберите тему или найдите статью по вопросу, номеру закона или виду работ.':'Разбираем договоры, расходы и документы на примерах. В каждой статье есть ссылки для самостоятельной проверки.')+`<section class="wrap filtered">${filters([...new Set(articles.map(a=>a.topic))])}${cards(ordered)}</section>`)
+if(current)page('director','Эдуард Кириченко','Основатель и генеральный директор Kirichenko Consulting.',director,['company'])
 for(const [id,[title,desc,data,work,result,article]] of Object.entries(services)){
  const [,parent,...siblings]=categories.find(c=>c.slice(1).includes(id))
  const related=articles.filter(a=>a.id===article||a.service===id||a.also?.includes(id))

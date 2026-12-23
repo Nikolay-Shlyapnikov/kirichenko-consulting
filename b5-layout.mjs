@@ -26,7 +26,7 @@ function profile(id){
  return `<section class="profile" id="profile"><div class="wrap"><div><div class="tag">О компании</div><h2>Кириченко Консалтинг</h2>
  <p>С 2017 года помогаем строительным компаниям, проектировщикам и изыскателям готовиться к контрактам. Работаем дистанционно по всей России.</p>
  <p>За вашу задачу отвечает один специалист. При необходимости он подключает коллег по лицензированию, СРО или закупкам.</p>
- <p class="director">Генеральный директор<strong>Эдуард Кириченко</strong></p>
+ <p class="director">Генеральный директор<strong><a href="director.html">Эдуард Кириченко →</a></strong></p>
  ${id==='company'?'<a href="#docs">Документы и реквизиты →</a>':'<a href="company.html">О компании и документах →</a>'}</div>
  ${id==='index'?'<img loading="lazy" src="../assets/eduard-company.webp" width="1533" height="1026" style="align-self:center;height:auto;max-height:none;aspect-ratio:auto" alt="Эдуард Кириченко">':'<img loading="lazy" src="../assets/inspection.webp" alt="Осмотр строительной площадки">'}</div></section>`
 }

@@ -88,7 +88,7 @@ export function serviceTools(id,html,page){
  const trust=`<section class="wrap credentials-service"><div class="tag">Работаем дистанционно по России</div><h2>Эдуард Кириченко</h2>
  <div class="chief"><img src="../assets/eduard-company.webp" width="1533" height="1026" loading="lazy" alt="Эдуард Кириченко"><div><h3>Генеральный директор «Кириченко Консалтинг»</h3>
  <p>С 2017 года помогаем строительным компаниям, проектировщикам и изыскателям. С вами на связи один координатор. Он соберёт вопросы по ${topic}, согласует этапы и сообщит, когда понадобятся оригиналы.</p>
- <p><b>60+ СРО в работе · 5 000 клиентов в России</b></p><a href="company.html">О компании и реквизиты →</a></div></div>
+ <p><b>60+ СРО в работе · 5 000 клиентов в России</b></p><p><a href="director.html">О директоре →</a></p><a href="company.html">О компании и реквизиты →</a></div></div>
  <h3>Аккредитации при СРО</h3><p>Свидетельства выданы Эдуарду Кириченко как индивидуальному предпринимателю. В архиве есть документы объединений Татарстана, Екатеринбурга и Нижнего Новгорода.</p>
  <div class="papers">${certificates.map(([section,[[n,name]]])=>`<a href="../assets/certificates/${n}.webp"><img loading="lazy" src="../assets/certificates/${n}-sm.webp" alt="${name}">${section} ↗</a>`).join('')}</div>
  <a href="company.html#accreditations">Все свидетельства →</a>

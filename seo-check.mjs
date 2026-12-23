@@ -12,6 +12,12 @@ for(const page of [home,read('b5/index.html')]){
 assert.equal(readdirSync('b5').filter(f=>f.endsWith('.html')).length,Object.keys(pages).length)
 for(const id of Object.keys(pages)){
  const html=read('b5/'+id+'.html')
+ assert(html.includes('href="director.html">О директоре</a>'),id+' director link')
+ if(id==='director'){
+   assert(html.includes('<h1>Эдуард Кириченко</h1>')&&html.includes('href="fkr.html#video"'))
+   assert(html.split('<div class="bio-priorities">')[1].split('</ol>')[0].split('<li>').length===6)
+   assert(read('b5-search.js').includes('"director":["О директоре"'))
+ }
  assert(!html.includes('undefined'),id)
  for(const pattern of [/<title>(.+?)<\/title>/g,/<meta name="description" content="(.+?)">/g,/<h1[^>]*>(.+?)<\/h1>/g,/<link rel="canonical" href="(.+?)">/g]){
    const matches=[...html.matchAll(pattern)]
