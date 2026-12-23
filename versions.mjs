@@ -53,7 +53,7 @@ export function generate(id,html,shared){
    if(version==='b5' && landing){
      const root=out.replaceAll('href="../"','href="./"')
        .replace(/href="([a-z0-9-]+\.html)/g,'href="b5/$1')
-       .replace(/(src|href)="\.\.\//g,'$1="')
+       .replace(/(src|href|poster)="\.\.\//g,'$1="')
        .replace('src="b2/site.js?v=2"','src="b2/site.js?v=2" data-pages="b5/"')
      writeFileSync(new URL('index.html',import.meta.url),root)
    }
