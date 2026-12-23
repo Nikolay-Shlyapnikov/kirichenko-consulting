@@ -44,7 +44,7 @@ function page(id,title,description,content,parents=[],post){
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script></head>
 <body id="top" class="b2"><a class="skip" href="#main">К содержанию</a>${nav}<main id="main">${crumbs}${content}</main>${footer}<script src="search.js"></script><script src="site.js"></script></body></html>`
  if(!current)writeFileSync(new URL(url(id),import.meta.url),html)
- generate(id,html,{ordered,current,search,names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons})
+ generate(id,html,{ordered,current,search,names,trail,post,published,nav,logo,tel,mail,stats,directory,calc,steps,team,docs,examples,trust,faq,feed,contactBlock,button,reasons,prose})
 }
 const banner=(title,desc)=>`<div class="wrap heading"><h1>${title}</h1><p>${desc}</p></div>`
 const range=['builders','design','survey','mchs','fkr','nrs']
@@ -93,10 +93,10 @@ for(const [id,[title,desc,data,work,result,article]] of Object.entries(services)
  const sections=[['Что понадобится',data+'.'],['Что мы сделаем',work],['Результат',result],['Как определим срок','Сверим дату подачи с готовностью документов. В плане отдельно укажем срок нашей работы и время рассмотрения сторонней организацией.']]
  page(id,title,desc,`<section class="wrap split service"><div><h1>${title}</h1><p>${desc}</p><div class="list">${subs.map(k=>link(k)).join('')}${id==='fkr'?link('examples','Примеры разбора документов'):''}</div>${button('Обсудить задачу',title)}</div>${calc(id)}</section><section class="tint"><div class="wrap columns">${sections.map(([h,p])=>`<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</div></section>`+(related.length?feed(current?related.slice(0,3):related):directory)+faq,['catalog',...(parent!==id?[parent]:[])])
 }
-const compare=`<form class="compare"><h3>Сравните свои предложения</h3><p class="note">Введите суммы в рублях. В первую строку включите все разовые взносы, в последнюю все прочие расходы за год без повторов.</p>
+function compare(){return `<form class="compare"><h3>Сравните свои предложения</h3><p class="note">Введите суммы в рублях. В первую строку включите все разовые взносы, в последнюю все прочие расходы за год без повторов.</p>
 <div class="pair"><b>Расход</b><b>СРО А</b><b>СРО Б</b></div>
 ${[['Разово',100000,110000],['В месяц',8000,6000],['Прочее за год',6000,6000]].map(([label,a,b])=>`<div class="pair"><span>${label}</span>${[a,b].map((value,i)=>`<input type="number" step="any" min="0" max="999999999" required aria-label="${label}, СРО ${i?'Б':'А'}" value="${value}">`).join('')}</div>`).join('')}
-<output aria-live="polite"></output><button type="reset">Вернуть пример</button></form>`
+<output aria-live="polite"></output><button type="reset">Вернуть пример</button></form>`}
 function prose(text){
  let index=0
  return text.split('\n').reduce((blocks,line)=>{
@@ -108,7 +108,7 @@ function prose(text){
  const t=lines[0]
  if(type==='table')return '<div class="scroll"><table>'+lines.map((l,i)=>'<tr>'+l.slice(1).split('|').map(v=>i?'<td>'+v+'</td>':'<th scope="col">'+v+'</th>').join('')+'</tr>').join('')+'</table></div>'
  if(type==='ul')return '<ul>'+lines.map(l=>'<li>'+l.slice(2)+'</li>').join('')+'</ul>'
- if(t==='[compare]')return compare
+ if(t==='[compare]')return compare()
  if(t.startsWith('## '))return `<h2 id="part${++index}">${t.slice(3)}</h2>`
  if(t.startsWith('>'))return '<blockquote>'+t.slice(1)+'</blockquote>'
  return '<p>'+t.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,path)=>path.startsWith('https:')?`<a href="${path}">${label}</a>`:link(path,label))+'</p>'

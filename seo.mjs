@@ -1,6 +1,8 @@
 import {pages,guidance} from './semantics.mjs'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
+import {landing} from './service-pages.mjs'
+const asset=file=>'../'+file+'?v='+createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)
 
 const site='https://nikolay-shlyapnikov.github.io/kirichenko-consulting/'
 const brand='Кириченко Консалтинг'
@@ -60,7 +62,7 @@ const guides=new Map(readFileSync(new URL('./editorial/services.md',import.meta.
      else topics.push(`<div><h3>${heading}</h3><p>${body}</p></div>`)
    }
    return [id,{overview:`<section class="wrap service-guide"><h2>${title}</h2>${topics.join('')}</section>`,
-     faq:`<section class="wrap" id="faq"><h2>Частые вопросы</h2>${questions.join('')}</section>`}]
+     faq:questions.join('')}]
  }))
 
 function serviceSection(id,names){
@@ -82,7 +84,8 @@ export function optimize(id,html,data){
  }
  if(guidance[id]){
    const guide=guides.get(id)
-   if(id==='fkr')html=html.replace('</head>','<link rel="stylesheet" href="../fkr.css"><script defer src="../fkr.js"></script></head>')
+   const page=landing(id,data)
+   if(id==='fkr')html=html.replace('</head>',`<link rel="stylesheet" href="${asset('fkr.css')}"><script defer src="${asset('fkr.js')}"></script></head>`)
      .replace('<section class="wrap checklist">',`<section class="wrap" id="otbory">
        <div class="tag">Капитальный ремонт · 615-ПП</div>
        <h2>График предварительных отборов</h2>
@@ -90,18 +93,19 @@ export function optimize(id,html,data){
        <div class="selection" hidden>
          <label>Регион<select><option value="">Все регионы</option></select></label>
          <label>Вид работ<select><option value="">Все работы</option></select></label>
-         <label>Срок подачи<select><option value="">Все сроки</option></select></label>
          <button type="button">Сбросить</button>
        </div>
+       <div class="periods" role="group" aria-label="Срок подачи" hidden></div>
        <small role="status">Загружаем данные ГосПлана…</small>
        <noscript>Для просмотра графика включите JavaScript.</noscript>
        <div class="notices"></div>
-       <button class="more" hidden>Показать ещё</button>
-       <button class="btn" data-open="Аккредитация ФКР">Обсудить участие <b>→</b></button>
+       <div class="board-actions"><button class="more" hidden>Показать ещё</button>
+       <button class="btn" data-open="Аккредитация ФКР">Обсудить участие <b>→</b></button></div>
      </section>$&`)
-   if(guide)html=html.replace('</head>','<link rel="stylesheet" href="../service-guide.css"></head>')
-     .replace('<section class="wrap checklist">',guide.overview+'$&')
-   html=html.replace(/<section id="faq"[\s\S]*?<\/section>/,()=>(guide?.faq||'')+serviceSection(id,names))
+   html=html.replace('</head>',`<link rel="stylesheet" href="${asset('service-guide.css')}"></head>`)
+     .replace('<section class="tint">',page.menu+'$&')
+     .replace('<section class="wrap checklist">',()=>page.example+guide.overview+page.main+'<section class="wrap checklist">')
+     .replace(/<section id="faq"[\s\S]*?<\/section>/,()=>page.proof+`<section class="wrap" id="faq"><h2>Частые вопросы</h2>${guide.faq+page.questions}</section>`+serviceSection(id,names)+page.contact)
      .replace('<h2>Что понадобится</h2>','<h2>Документы для консультации</h2>')
      .replace('<h2>Что мы сделаем</h2>','<h2>Что входит в сопровождение</h2>')
      .replace('<h2>Результат</h2>','<h2>Что вы получите</h2>')

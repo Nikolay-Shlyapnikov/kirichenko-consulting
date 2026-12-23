@@ -24,7 +24,18 @@ for(const id of Object.keys(pages)){
  const image=new URL(html.match(/property="og:image" content="([^"]+)"/)[1])
  assert(existsSync('assets/'+image.pathname.split('/assets/')[1]),image.href)
  if(id!=='index')assert.equal(graph.find(item=>item['@type']==='BreadcrumbList').itemListElement.at(-1).item,url)
- if(guidance[id])assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
+ if(guidance[id]){
+   assert(html.includes('wrap checklist')&&graph.some(item=>item['@type']==='Service')&&html.includes('wrap advice'),id)
+   const main=html.split('<main')[1].split('</main>')[0]
+   for(const anchor of ['example','requirements','package','plan','budget','faq','enquiry']){
+     assert(main.includes('href="#'+anchor+'"')&&main.split('id="'+anchor+'"').length===2,id+' '+anchor)
+   }
+   const questions=main.split('id="faq"')[1].split('</section>')[0].match(/<summary>[^<]+/g)||[]
+   assert(new Set(questions).size>=8,id+' FAQ')
+   assert(!main.includes(']('),id+' markdown')
+   for(const [,file] of main.matchAll(/href="([a-z0-9-]+\.html)"/g))assert(existsSync('b5/'+file),id+' '+file)
+   if(id==='fkr')assert(main.includes('id="otbory"')&&html.includes('../fkr.js?v=')&&main.includes('class="periods"'))
+ }
  if(html.includes('og:type" content="article'))assert(graph.some(item=>item['@type']==='BlogPosting'),id)
 }
 const blog=read('b5/blog.html')

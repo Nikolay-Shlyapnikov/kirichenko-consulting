@@ -5,3 +5,68 @@
 .b5 .service-guide+.checklist,.b5 #faq+.advice{padding-top:0}
 .b5 #faq:has(+.advice) p{max-width:76ch}
 @media(max-width:740px){.b5 .service-guide>div{grid-template-columns:1fr;gap:12px}}
+.b5 main section[id]{scroll-margin-top:90px}
+.b5 .service-links{display:flex;flex-wrap:wrap;gap:12px 26px;padding:20px 0;border-top:1px solid var(--line);font-size:15px;font-weight:550}
+.b5 .service-links a,.b5 :is(.service-budget,.service-review,.service-team,.service-paper,#faq) a,.b5 .service-modes button{color:var(--brown);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.b5 .service-example,.b5 .service-review .wrap,.b5 .service-contact .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6%;align-items:start}
+.b5 .service-example h3{margin-top:22px}
+.b5 main .service-example+.service-guide,.b5 main .service-budget+.checklist,.b5 main .service-team+#faq{padding-top:0}
+.b5 .service-example>div+div{padding-left:26px;border-left:3px solid var(--gold)}
+.b5 .service-chapters{margin-top:34px;background:white;border:1px solid #e6e2d9;padding:0 clamp(16px,3vw,42px)}
+.b5 .service-chapters>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px 5%;padding:32px 0}
+.b5 .service-chapters>div+div{border-top:1px solid var(--line)}
+.b5 .service-chapters>div>*{grid-column:2;min-width:0;margin:0}
+.b5 .service-chapters>div>h3{grid-row:1;grid-column:1}
+.b5 .service-chapters h3,.b5 .service-plan h3,.b5 .service-budget h3{font-size:21px}
+.b5 .service-chapters .compare{background:var(--light)}
+.b5 :is(.service-paper,#faq) blockquote{margin:12px 0;padding:16px 20px;border-left:3px solid var(--gold);background:var(--light)}
+.b5 :is(.service-paper,#faq) table{min-width:460px}
+.b5 :is(.service-paper,#faq) .scroll{max-width:100%;margin-block:14px;overscroll-behavior-x:contain}
+.b5 #faq details>div{max-width:84ch;overflow-wrap:anywhere}
+.b5 .service-sources{display:flex;gap:12px 26px;flex-wrap:wrap;font-size:15px;margin-top:30px}
+.b5 .service-sources h3{width:100%;font-size:19px}
+.b5 .service-files table{margin-top:28px}
+.b5 .service-files tbody th{width:21%;background:#f1eee6;color:var(--ink);font-weight:600}
+.b5 .service-files td{width:39%;background:white}
+.b5 .service-files :is(td,th){padding:20px}
+.b5 .service-plan ol,.b5 .service-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 5%;margin:32px 0 0;padding:0;list-style:none}
+.b5 .service-plan li{display:flex;align-items:start;gap:18px;border-top:1px solid var(--rule);padding-top:24px;margin:0}
+.b5 .service-plan li span{color:var(--brown);font-weight:600}
+.b5 .service-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:32px 0 22px}
+.b5 .service-modes>div{display:flex;flex-direction:column;padding:26px;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.b5 .service-modes p{font-size:16px;margin:18px 0}
+.b5 .service-modes button{align-self:start;margin-top:auto;font-weight:550}
+.b5 .service-review{background:var(--light);padding:48px 0}
+.b5 .service-review h2{margin-bottom:20px}
+.b5 .service-review figure,.b5 .service-review blockquote{margin:0}
+.b5 .service-review blockquote{font-size:20px;line-height:1.55}
+.b5 .service-review figcaption{color:var(--muted);margin-top:16px;font-size:15px}
+.b5 .service-contact{color:white;background:#102941}
+.b5 .service-contact .wrap{grid-template-columns:1.35fr 1fr;align-items:center}
+.b5 .service-contact p{color:#e2e8ef}
+.b5 .service-contact .tag{color:#f3cd89}
+.b5 .service-contact .consult{padding:0;background:none;margin:0;color:white;min-width:0}
+.b5 .service-contact select,.b5 .service-contact button{display:block;width:100%;margin-top:12px}
+.b5 .service-contact select{background:white;color:var(--ink)}
+.b5 .service-contact button{padding-inline:10px}
+.b5 main :is(.service-chapters,.service-plan,.service-links,.service-modes,.service-files,.service-contact){overflow-wrap:anywhere}
+@media(max-width:940px){
+  .b5 .service-modes,.b5 .service-plan ol,.b5 .service-example,.b5 .service-review .wrap,.b5 .service-contact .wrap,.b5 .service-pair{grid-template-columns:minmax(0,1fr);gap:24px}
+  .b5 .service-chapters>div{display:flex;flex-direction:column;gap:14px;padding:24px 0}
+  .b5 .service-links{gap:12px 18px;font-size:14px}
+}
+@media(max-width:700px){
+  .b5 .service-files :is(table,tbody,tr,th,td),.b5 .service-files tbody th{display:block;width:100%;border:0}
+  .b5 .service-files thead{display:none}
+  .b5 .service-files tr{border:1px solid var(--line);margin-top:14px}
+  .b5 .service-files :is(td,th){padding:14px 16px}
+  .b5 .service-files td+td{padding-top:0}
+  .b5 .service-files td:before{display:block;font-weight:600;margin-bottom:5px;content:'Что подготовить'}
+  .b5 .service-files td+td:before{content:'Что проверим'}
+  .b5 .service-modes>div{padding:20px}
+  .b5 .service-example>div+div{padding-left:16px}
+  .b5 .service-chapters h3,.b5 .service-plan h3,.b5 .service-budget h3{font-size:19px}
+  .b5 .service-review blockquote{font-size:17px}
+  .b5 .service-plan li{gap:10px}
+  .b5 .service-chapters .pair{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));font-size:12px}
+}
