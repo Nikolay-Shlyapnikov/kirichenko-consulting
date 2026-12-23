@@ -2,7 +2,7 @@ export const director=`<div class="bio">
 <section class="wrap bio-intro">
  <img src="../assets/eduard-company.webp" width="1533" height="1026" alt="Эдуард Кириченко">
  <div><div class="tag">О директоре</div><h1>Эдуард Кириченко</h1>
- <strong>Основатель и генеральный директор Kirichenko Consulting</strong>
+ <strong>Основатель и генеральный директор «Кириченко Консалтинг»</strong>
  <p>Предприниматель, управленец и эксперт в сфере разрешительной документации, лицензирования и сопровождения строительного бизнеса.</p>
  <a href="fkr.html#video">Смотреть видео об отборе ФКР →</a></div>
 </section>
